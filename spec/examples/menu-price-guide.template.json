@@ -1,0 +1,806 @@
+{
+  "$schema": "https://nocode-cms.local/api/schema/template-v2.json",
+  "version": 2,
+  "kind": "site",
+  "name": "Menu Price Guide",
+  "description": "Data-rich menu & price reference: announcement bar, search header, hero with live filters, size guide, product cards, category explorer, price table, add-on list, regional comparison chart, FAQ and a rich footer.",
+  "thumbnail": "/templates/menu-price-guide.png",
+
+  "theme": {
+    "mode": "light",
+    "icons": "material-symbols-outlined",
+    "colors": {
+      "primary": "#00482f",
+      "on-primary": "#ffffff",
+      "primary-container": "#006241",
+      "on-primary-container": "#8bdbb1",
+      "primary-fixed": "#a2f3c8",
+      "primary-fixed-dim": "#87d7ad",
+      "on-primary-fixed": "#002113",
+      "on-primary-fixed-variant": "#005235",
+      "inverse-primary": "#87d7ad",
+      "secondary": "#48645c",
+      "on-secondary": "#ffffff",
+      "secondary-container": "#c8e6dc",
+      "on-secondary-container": "#4c6860",
+      "secondary-fixed": "#cbe9df",
+      "secondary-fixed-dim": "#afcdc3",
+      "on-secondary-fixed": "#04201a",
+      "on-secondary-fixed-variant": "#314c44",
+      "tertiary": "#533a00",
+      "on-tertiary": "#ffffff",
+      "tertiary-container": "#6f500b",
+      "on-tertiary-container": "#f0c476",
+      "tertiary-fixed": "#ffdea8",
+      "tertiary-fixed-dim": "#ecc073",
+      "on-tertiary-fixed": "#271900",
+      "on-tertiary-fixed-variant": "#5e4200",
+      "error": "#ba1a1a",
+      "on-error": "#ffffff",
+      "error-container": "#ffdad6",
+      "on-error-container": "#93000a",
+      "background": "#fcf9f8",
+      "on-background": "#1b1c1c",
+      "surface": "#fcf9f8",
+      "surface-bright": "#fcf9f8",
+      "surface-dim": "#dcd9d9",
+      "surface-tint": "#146b4a",
+      "surface-variant": "#e5e2e1",
+      "surface-container-lowest": "#ffffff",
+      "surface-container-low": "#f6f3f2",
+      "surface-container": "#f0eded",
+      "surface-container-high": "#eae7e7",
+      "surface-container-highest": "#e5e2e1",
+      "on-surface": "#1b1c1c",
+      "on-surface-variant": "#3f4943",
+      "inverse-surface": "#303030",
+      "inverse-on-surface": "#f3f0ef",
+      "outline": "#6f7a72",
+      "outline-variant": "#bec9c0"
+    },
+    "roles": {
+      "background": "background",
+      "text": "on-surface",
+      "mutedText": "on-surface-variant",
+      "accent": "primary",
+      "accentText": "on-primary",
+      "header": "surface-container-lowest",
+      "headerText": "on-surface",
+      "footer": "surface-container-low",
+      "footerText": "on-surface-variant",
+      "card": "surface-container-lowest",
+      "border": "outline-variant"
+    },
+    "typography": {
+      "fonts": { "heading": "Plus Jakarta Sans", "body": "Plus Jakarta Sans" },
+      "styles": {
+        "display-lg": { "size": 48, "lineHeight": 56, "letterSpacing": "-0.02em", "weight": 800, "mobile": { "size": 32, "lineHeight": 40, "letterSpacing": "-0.015em" } },
+        "headline-lg": { "size": 32, "lineHeight": 40, "letterSpacing": "-0.015em", "weight": 700, "mobile": { "size": 24, "lineHeight": 32, "letterSpacing": "-0.01em" } },
+        "headline-md": { "size": 22, "lineHeight": 30, "letterSpacing": "-0.01em", "weight": 600 },
+        "headline-sm": { "size": 18, "lineHeight": 26, "letterSpacing": "-0.005em", "weight": 600 },
+        "body-lg": { "size": 16, "lineHeight": 24, "weight": 400 },
+        "body-md": { "size": 14, "lineHeight": 22, "weight": 400 },
+        "body-sm": { "size": 12, "lineHeight": 18, "weight": 400 },
+        "label-lg": { "size": 14, "lineHeight": 20, "letterSpacing": "0.01em", "weight": 600 },
+        "label-md": { "size": 12, "lineHeight": 16, "letterSpacing": "0.02em", "weight": 600 },
+        "label-sm": { "size": 11, "lineHeight": 14, "letterSpacing": "0.04em", "weight": 700 },
+        "price-lg": { "size": 20, "lineHeight": 24, "letterSpacing": "-0.01em", "weight": 700 },
+        "price-md": { "size": 15, "lineHeight": 20, "weight": 700 }
+      },
+      "roles": { "h1": "display-lg", "h2": "headline-lg", "h3": "headline-sm", "body": "body-md", "eyebrow": "label-sm", "price": "price-md" }
+    },
+    "spacing": { "xs": "0.25rem", "sm": "0.5rem", "md": "1rem", "lg": "1.5rem", "xl": "2.5rem", "gutter": "1.5rem", "margin": "2rem", "gutterMobile": "0.75rem", "marginMobile": "1rem" },
+    "radius": { "sm": "0.25rem", "md": "0.5rem", "lg": "0.75rem", "xl": "1rem", "2xl": "1.5rem", "full": "9999px" },
+    "shadows": {
+      "header": [
+        { "y": 2, "blur": 8, "spread": -2, "color": "rgba(30,57,50,0.06)" },
+        { "y": 1, "blur": 3, "spread": -1, "color": "rgba(0,0,0,0.04)" }
+      ],
+      "footer": [ { "y": -1, "blur": 8, "color": "rgba(0,0,0,0.03)" } ]
+    },
+    "container": { "maxWidth": 1280 }
+  },
+
+  "site": {
+    "title": "Starbucks Menu with Prices USA",
+    "tagline": "US Price & Nutrition Directory",
+    "lang": "en",
+    "header": {
+      "layout": "logo-search-actions",
+      "position": "fixed",
+      "height": 80,
+      "background": "surface-container-lowest/95",
+      "glass": true,
+      "shadow": "header",
+      "announcement": {
+        "background": "primary",
+        "color": "on-primary",
+        "start": [
+          { "icon": { "name": "verified", "color": "primary-fixed" }, "text": "Updated for 2025 USA Locations • Real Store Price Averages" }
+        ],
+        "end": [
+          { "icon": "info", "text": "Independent Consumer Reference", "color": "primary-fixed" },
+          { "text": "48 Contiguous States Catalog", "color": "primary-fixed/80" }
+        ],
+        "endVisibility": { "hideBelow": "md" }
+      },
+      "logo": {
+        "image": { "src": "/uploads/menu-guide/logo.png", "alt": "Starbucks Menu with Prices USA Logo" },
+        "height": 32,
+        "title": "Starbucks Menu",
+        "titleColor": "primary",
+        "subtitle": "US Price & Nutrition Directory"
+      },
+      "search": {
+        "placeholder": "Search drinks, bakery, breakfast, sizes, calories...",
+        "badge": "184 Items",
+        "visibility": { "hideBelow": "lg" }
+      },
+      "actions": [
+        { "type": "chip", "icon": "location_on", "text": "US National Avg", "visibility": { "hideBelow": "sm" } },
+        { "type": "avatar", "icon": "person", "background": "primary", "color": "on-primary" }
+      ],
+      "subnav": {
+        "menu": "category-nav",
+        "style": "pills",
+        "background": "surface-container-low",
+        "active": { "background": "primary-container", "color": "on-primary" },
+        "scroll": "horizontal"
+      }
+    },
+    "footer": {
+      "layout": "brand-columns",
+      "background": "surface-container-low",
+      "shadow": "footer",
+      "brand": {
+        "icon": { "name": "local_cafe", "color": "primary", "size": 28 },
+        "title": "US Coffee Catalog",
+        "text": "An open digital reference catalog tracking official menu pricing across Tall, Grande, Venti, and Trenta cup sizes in the United States.",
+        "meta": { "icon": "schedule", "text": "Updated Bi-Weekly for 2025" }
+      },
+      "columns": [
+        { "heading": "Beverage Catalog", "menu": "footer-beverages" },
+        { "heading": "Food & Nutrition", "menu": "footer-food" },
+        { "heading": "Price Guides & Policy", "menu": "footer-guides" }
+      ],
+      "notice": {
+        "icon": "gavel",
+        "title": "Consumer Disclaimer & Editorial Notice",
+        "body": "This website is an independent informational and reference resource designed solely for consumer awareness, dietary transparency, and pricing comparison in the United States. It is not affiliated, endorsed, authorized, or sponsored by Starbucks Corporation, Starbucks Coffee Company, or any of their subsidiaries or affiliates.\n\nAll trademarks, logos, cup names (Tall®, Grande®, Venti®, Trenta®), and Frappuccino® designations remain the exclusive property of Starbucks Corporation. Prices displayed are sampled regional averages and will vary by state, metropolitan cost of living index, airport, licensed grocery kiosk, or drive-thru franchise location. 2,000 calories a day is used for general nutrition advice, but calorie needs vary."
+      },
+      "bottom": {
+        "copyright": "© 2025 Starbucks Menu with Prices USA • Independent Research Project.",
+        "menu": "footer-legal"
+      }
+    }
+  },
+
+  "menus": {
+    "category-nav": [
+      { "label": "Hot Coffees", "href": "/menu/hot-coffees" },
+      { "label": "Cold Coffees & Frappuccinos", "href": "/menu/cold-coffees-frappuccinos" },
+      { "label": "Refreshers & Teas", "href": "/menu/refreshers-teas" },
+      { "label": "Hot Breakfast & Bakery", "href": "/menu/hot-breakfast-bakery" },
+      { "label": "Lunch & Snacks", "href": "/menu/lunch-snacks" },
+      { "label": "Price Guide 2025", "href": "/price-guide-2025" },
+      { "label": "Nutrition Calculator", "href": "/nutrition-calculator" }
+    ],
+    "footer-beverages": [
+      { "label": "Brewed & Clover Coffees" },
+      { "label": "Espresso Classics & Lattes" },
+      { "label": "Cold Brew & Nitro Taps" },
+      { "label": "Iced Energy & Refreshers" },
+      { "label": "Frappuccino Blended Crème" }
+    ],
+    "footer-food": [
+      { "label": "Warm Breakfast Sandwiches" },
+      { "label": "Sous Vide Egg Bites" },
+      { "label": "Artisan Pastries & Loaves" },
+      { "label": "Protein Boxes & Bowls" },
+      { "label": "Caffeine Level Comparative Chart" }
+    ],
+    "footer-guides": [
+      { "label": "State-by-State Price Index" },
+      { "label": "Airport & Highway Markup Report" },
+      { "label": "Dairy Alternatives Upcharge List" },
+      { "label": "Syrup & Add-In Pricing" },
+      { "label": "Syrup Pump Nutrition Formulas" }
+    ],
+    "footer-legal": [
+      { "label": "Editorial Methodology" },
+      { "label": "Price Submission" },
+      { "label": "Privacy Policy" },
+      { "label": "Terms of Reference" }
+    ]
+  },
+
+  "authors": [
+    {
+      "slug": "price-research-desk",
+      "name": "Price Research Desk",
+      "jobTitle": "Editorial Team",
+      "shortBio": "Independent team cataloging US menu prices from audited regional store menus.",
+      "expertise": ["Menu pricing", "Nutrition data"],
+      "socials": {}
+    }
+  ],
+
+  "collections": [
+    {
+      "slug": "menu-items",
+      "name": "Menu items",
+      "settings": { "titleField": "name", "defaultSort": { "by": "manual" } },
+      "fields": [
+        { "key": "name", "type": "text", "label": "Name", "required": true },
+        {
+          "key": "category", "type": "select", "label": "Category",
+          "options": [
+            { "value": "hot-coffee", "label": "Hot Coffee" },
+            { "value": "espresso", "label": "Espresso" },
+            { "value": "cold-brew", "label": "Cold Brew" },
+            { "value": "frappuccino", "label": "Frappuccino" },
+            { "value": "refreshers", "label": "Refreshers" },
+            { "value": "teas", "label": "Iced Teas" },
+            { "value": "breakfast", "label": "Breakfast" },
+            { "value": "bakery", "label": "Bakery" }
+          ]
+        },
+        { "key": "description", "type": "textarea", "label": "Description" },
+        { "key": "image", "type": "image", "label": "Photo" },
+        { "key": "calories", "type": "number", "label": "Calories (Grande)" },
+        { "key": "caffeine", "type": "text", "label": "Caffeine label" },
+        { "key": "tag", "type": "badge", "label": "Tag" },
+        {
+          "key": "prices", "type": "priceVariants", "label": "Prices", "currency": "USD",
+          "variants": [
+            { "key": "tall", "label": "Tall", "detail": "12 oz" },
+            { "key": "grande", "label": "Grande", "detail": "16 oz" },
+            { "key": "venti", "label": "Venti", "detail": "20/24 oz" },
+            { "key": "trenta", "label": "Trenta", "detail": "30 oz" }
+          ]
+        },
+        { "key": "unit", "type": "text", "label": "Unit note (food items)" },
+        { "key": "priceCaption", "type": "text", "label": "Price box caption", "default": "Size Availability" },
+        { "key": "dotColor", "type": "color", "label": "Table dot color", "default": "primary" },
+        { "key": "featured", "type": "toggle", "label": "Show in popular cards", "default": false },
+        { "key": "inPriceTable", "type": "toggle", "label": "Show in price table", "default": false }
+      ],
+      "items": [
+        {
+          "slug": "pike-place-roast",
+          "name": "Pike Place® Roast", "category": "hot-coffee", "calories": 5,
+          "prices": { "tall": 3.25, "grande": 3.65, "venti": 3.95 },
+          "dotColor": "primary", "inPriceTable": true
+        },
+        {
+          "slug": "caffe-latte",
+          "name": "Caffè Latte", "category": "espresso", "calories": 190,
+          "prices": { "tall": 4.65, "grande": 5.25, "venti": 5.65 },
+          "dotColor": "tertiary", "inPriceTable": true
+        },
+        {
+          "slug": "iced-brown-sugar-oatmilk-shaken-espresso",
+          "name": "Iced Brown Sugar Oatmilk Shaken Espresso", "category": "espresso",
+          "description": "Starbucks Blonde® espresso shaken with brown sugar and cinnamon, topped with creamy oatmilk.",
+          "image": { "src": "/uploads/menu-guide/iced-brown-sugar-oatmilk-shaken-espresso.jpg", "alt": "A tall clear glass of layered Starbucks iced shaken espresso with light oatmilk cascading over dark espresso, brown sugar syrup swirls, and crushed ice in natural morning coffeehouse lighting." },
+          "calories": 120, "caffeine": "255mg Caffeine",
+          "tag": { "text": "Vegan", "background": "primary", "color": "on-primary" },
+          "prices": { "grande": 5.95, "venti": 6.45 },
+          "featured": true
+        },
+        {
+          "slug": "caramel-macchiato",
+          "name": "Caramel Macchiato", "category": "espresso",
+          "description": "Freshly steamed milk with vanilla-flavored syrup marked with rich espresso and finished with caramel drizzle.",
+          "image": { "src": "/uploads/menu-guide/caramel-macchiato.jpg", "alt": "A ceramic Starbucks mug filled with a rich Caramel Macchiato showing dense microfoam crisscrossed with glossy buttery caramel drizzle and espresso crema tones." },
+          "calories": 250, "caffeine": "150mg Caffeine",
+          "tag": { "text": "Classic", "background": "tertiary-fixed", "color": "on-tertiary-fixed" },
+          "prices": { "tall": 4.95, "grande": 5.45, "venti": 5.95 },
+          "dotColor": "primary", "featured": true, "inPriceTable": true
+        },
+        {
+          "slug": "strawberry-acai-lemonade-refresher",
+          "name": "Strawberry Açaí Lemonade Refresher®", "category": "refreshers",
+          "description": "Sweet strawberry flavors accented by passion fruit and açaí notes, combined with tart lemonade and real strawberries.",
+          "image": { "src": "/uploads/menu-guide/strawberry-acai-lemonade.jpg", "alt": "A bright ruby-red Starbucks Strawberry Acai Lemonade refresher in a clear iced cup with floating freeze-dried strawberry slices and condensation beads in warm afternoon light." },
+          "calories": 140, "caffeine": "45mg Green Coffee",
+          "tag": { "text": "Cold Energy", "background": "primary-fixed", "color": "on-primary-fixed" },
+          "prices": { "tall": 4.75, "grande": 5.25, "venti": 5.75, "trenta": 6.25 },
+          "priceCaption": "All 4 Cold Sizes",
+          "featured": true
+        },
+        {
+          "slug": "vanilla-sweet-cream-cold-brew",
+          "name": "Vanilla Sweet Cream Cold Brew", "category": "cold-brew",
+          "description": "Slow-steeped custom Starbucks® Cold Brew accented with vanilla syrup and crowned with a splash of handcrafted sweet cream.",
+          "image": { "src": "/uploads/menu-guide/vanilla-sweet-cream-cold-brew.jpg", "alt": "A transparent Starbucks cold cup filled with pitch-black slow-steeped cold brew coffee as velvety housemade vanilla sweet cream drips down through the ice cubes." },
+          "calories": 110, "caffeine": "185mg Caffeine",
+          "tag": { "text": "Low Calorie", "background": "secondary-fixed", "color": "on-secondary-fixed" },
+          "prices": { "tall": 4.65, "grande": 5.15, "venti": 5.65, "trenta": 5.95 },
+          "priceCaption": "Available Sizes",
+          "dotColor": "secondary", "featured": true, "inPriceTable": true
+        },
+        {
+          "slug": "white-chocolate-mocha",
+          "name": "White Chocolate Mocha", "category": "espresso",
+          "description": "Our signature espresso meets white chocolate sauce and steamed milk, finished with sweetened whipped cream.",
+          "image": { "src": "/uploads/menu-guide/white-chocolate-mocha.jpg", "alt": "A hot ceramic Starbucks mug filled with a rich White Chocolate Mocha topped with high peaks of sweetened whipped cream and dusted with white cacao shavings." },
+          "calories": 430, "caffeine": "150mg Caffeine",
+          "tag": { "text": "Indulgent", "background": "surface-container", "color": "on-surface-variant", "style": "soft" },
+          "prices": { "tall": 5.15, "grande": 5.75, "venti": 6.25 },
+          "featured": true
+        },
+        {
+          "slug": "pumpkin-spice-latte",
+          "name": "Pumpkin Spice Latte (PSL)", "category": "espresso",
+          "description": "Espresso and steamed milk with real pumpkin, cinnamon, nutmeg, and clove notes, crowned with pumpkin pie spice.",
+          "image": { "src": "/uploads/menu-guide/pumpkin-spice-latte.jpg", "alt": "A hot Starbucks paper cup with a PSL Pumpkin Spice Latte topped with spiced pumpkin pie spices, cinnamon swirls and whipped cream on a wooden cafe tabletop." },
+          "calories": 390, "caffeine": "150mg Caffeine",
+          "tag": { "text": "Seasonal", "background": "tertiary", "color": "on-tertiary" },
+          "prices": { "tall": 5.45, "grande": 5.95, "venti": 6.45 },
+          "featured": true
+        },
+        {
+          "slug": "pink-drink",
+          "name": "Pink Drink (Strawberry Açaí + Coconut)", "category": "refreshers", "calories": 140,
+          "prices": { "tall": 4.95, "grande": 5.45, "venti": 5.95, "trenta": 6.45 },
+          "dotColor": "error", "inPriceTable": true
+        },
+        {
+          "slug": "mango-dragonfruit-lemonade",
+          "name": "Mango Dragonfruit Lemonade", "category": "refreshers", "calories": 140,
+          "prices": { "tall": 4.75, "grande": 5.25, "venti": 5.75, "trenta": 6.25 },
+          "dotColor": "error", "inPriceTable": true
+        },
+        {
+          "slug": "caramel-ribbon-crunch-frappuccino",
+          "name": "Caramel Ribbon Crunch Frappuccino®", "category": "frappuccino", "calories": 470,
+          "prices": { "tall": 5.45, "grande": 5.95, "venti": 6.45 },
+          "dotColor": "tertiary-container", "inPriceTable": true
+        },
+        {
+          "slug": "mocha-cookie-crumble-frappuccino",
+          "name": "Mocha Cookie Crumble Frappuccino®", "category": "frappuccino", "calories": 480,
+          "prices": { "tall": 5.45, "grande": 5.95, "venti": 6.45 },
+          "dotColor": "tertiary-container", "inPriceTable": true
+        },
+        {
+          "slug": "bacon-gouda-egg-sandwich",
+          "name": "Bacon, Gouda & Egg Sandwich", "category": "breakfast", "calories": 360,
+          "prices": { "grande": 5.45 }, "unit": "Single",
+          "dotColor": "secondary", "inPriceTable": true
+        },
+        {
+          "slug": "bacon-gruyere-egg-bites",
+          "name": "Bacon & Gruyère Egg Bites (2 pk)", "category": "breakfast", "calories": 300,
+          "prices": { "grande": 5.25 }, "unit": "Pair",
+          "dotColor": "secondary", "inPriceTable": true
+        }
+      ]
+    }
+  ],
+
+  "pages": [
+    {
+      "title": "Starbucks Menu with Prices (USA 2025 Guide)",
+      "slug": "starbucks-menu-prices",
+      "isHomepage": true,
+      "seo": {
+        "title": "Starbucks Menu with Prices USA - Price & Nutrition Guide",
+        "description": "Complete Starbucks pricing across Short, Tall, Grande, Venti and Trenta sizes, nutrition facts, seasonal specialties and bakery favorites, cataloged from audited US store menus."
+      },
+      "authors": [ { "slug": "price-research-desk", "role": "author" } ],
+      "layout": { "header": "site", "footer": "site", "showByline": false },
+      "blocks": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "props": {
+            "variant": "split-aside",
+            "columns": [8, 4],
+            "alignItems": "end",
+            "eyebrow": {
+              "text": "Updated for 2025 • Verified US Store Averages",
+              "style": "soft",
+              "background": "primary/10",
+              "color": "primary",
+              "dot": { "color": "primary", "pulse": true }
+            },
+            "heading": [
+              { "text": "Starbucks Menu with Prices " },
+              { "text": "(USA 2025 Guide)", "color": "tertiary-container", "textStyle": "headline-lg" }
+            ],
+            "subheading": "Explore complete pricing across standard cup sizes (Short, Tall, Grande, Venti, Trenta), nutritional facts, seasonal specialties, and bakery favorites. Cataloged independently from audited regional store menus across 48 US states.",
+            "aside": {
+              "type": "stats",
+              "items": [
+                { "icon": { "name": "database", "background": "primary-fixed", "color": "primary" }, "value": "240+ Items", "label": "Continuously cataloged" },
+                { "icon": { "name": "analytics", "background": "secondary-fixed", "color": "secondary" }, "value": "US National Avg", "label": "Metro & suburb weighted" }
+              ]
+            },
+            "below": [
+              {
+                "id": "menu-filter",
+                "type": "filterBar",
+                "props": {
+                  "target": ["popular-drinks"],
+                  "search": {
+                    "placeholder": "Type to search any drink or food item (e.g., Iced Brown Sugar Oatmilk, Caramel Macchiato, Egg Bites)...",
+                    "fields": ["name", "category"],
+                    "counter": { "idle": "Showing All", "matches": "{count} Found" }
+                  },
+                  "chips": {
+                    "field": "category",
+                    "allLabel": "All Items",
+                    "options": [
+                      { "label": "Espresso & Hot Coffee", "values": ["espresso", "hot-coffee"] },
+                      { "label": "Cold Brew & Iced Coffee", "values": ["cold-brew"] },
+                      { "label": "Frappuccino®", "values": ["frappuccino"] },
+                      { "label": "Starbucks Refreshers®", "values": ["refreshers"] },
+                      { "label": "Iced Teas", "values": ["teas"] },
+                      { "label": "Hot Breakfast", "values": ["breakfast"] },
+                      { "label": "Bakery & Sweets", "values": ["bakery"] }
+                    ]
+                  }
+                },
+                "style": { "container": "card", "radius": "xl", "shadow": "lg", "padding": "md", "marginY": "lg" }
+              },
+              {
+                "type": "metaBar",
+                "props": {
+                  "start": [
+                    { "icon": { "name": "verified_user", "color": "primary" }, "text": "Independent Price Index • No Affiliation with Starbucks Corp" }
+                  ],
+                  "end": [
+                    { "dot": "primary", "text": "Tall (12 oz)" },
+                    { "dot": "primary", "text": "Grande (16 oz)" },
+                    { "dot": "primary", "text": "Venti (20/24 oz)" },
+                    { "dot": "primary", "text": "Trenta (30 oz)" }
+                  ]
+                }
+              }
+            ]
+          },
+          "style": {
+            "width": "full",
+            "paddingY": "xl",
+            "background": { "type": "gradient", "direction": "to-bottom", "stops": ["surface-container-low", "background", "background"] },
+            "decorations": [
+              { "type": "blob", "color": "primary-fixed", "opacity": 30, "size": 384, "position": "top-right", "offset": -96 },
+              { "type": "blob", "color": "tertiary-fixed", "opacity": 20, "size": 320, "position": "center-left", "offset": -80 }
+            ]
+          }
+        },
+
+        {
+          "id": "size-guide",
+          "type": "cardGrid",
+          "props": {
+            "header": {
+              "layout": "split",
+              "eyebrow": "Standard Beverage Sizing Guide",
+              "heading": "Starbucks Cup Volumes & Cost Baseline",
+              "description": "Beverage costs increase roughly $0.50 to $0.70 between each cup tier. Cold drinks typically offer higher ounce capacities for ice volume."
+            },
+            "columns": { "base": 2, "md": 3, "lg": 5 },
+            "card": { "variant": "spec" },
+            "items": [
+              {
+                "badge": { "text": "Hot Only", "style": "soft" },
+                "cornerIcon": "coffee",
+                "media": { "type": "shape", "shape": "cup", "scale": 1, "color": "secondary", "opacity": 30 },
+                "title": "Short",
+                "subtitle": "8 fl oz • 236 mL",
+                "footer": { "label": "Avg Baseline", "value": "$3.45 – $4.25" }
+              },
+              {
+                "badge": { "text": "Small", "style": "soft" },
+                "cornerIcon": "local_cafe",
+                "media": { "type": "shape", "shape": "cup", "scale": 2, "color": "secondary", "opacity": 45 },
+                "title": "Tall",
+                "subtitle": "12 fl oz • 355 mL",
+                "footer": { "label": "Avg Baseline", "value": "$3.95 – $5.25" }
+              },
+              {
+                "highlight": true,
+                "ribbon": "Top Pick",
+                "badge": { "text": "Standard", "style": "soft", "background": "primary/10", "color": "primary" },
+                "cornerIcon": { "name": "stars", "color": "primary" },
+                "media": { "type": "shape", "shape": "cup", "scale": 3, "color": "primary", "opacity": 60 },
+                "title": "Grande",
+                "subtitle": "16 fl oz • 473 mL",
+                "footer": { "label": "Avg Baseline", "value": "$4.95 – $6.25" }
+              },
+              {
+                "badge": { "text": "Large", "style": "soft" },
+                "cornerIcon": "icecream",
+                "media": { "type": "shape", "shape": "cup", "scale": 4, "color": "secondary", "opacity": 45 },
+                "title": "Venti",
+                "subtitle": "20 oz Hot / 24 oz Cold",
+                "footer": { "label": "Avg Baseline", "value": "$5.45 – $6.95" }
+              },
+              {
+                "badge": { "text": "Cold Only", "style": "soft" },
+                "cornerIcon": "ac_unit",
+                "media": { "type": "shape", "shape": "cup", "scale": 5, "color": "secondary", "opacity": 30 },
+                "title": "Trenta",
+                "subtitle": "30 fl oz • 887 mL",
+                "footer": { "label": "Avg Baseline", "value": "$5.95 – $7.45" },
+                "span": { "base": 2, "md": 3, "lg": 1 }
+              }
+            ]
+          },
+          "style": { "paddingY": "xl" }
+        },
+
+        {
+          "id": "popular-drinks",
+          "type": "collectionCards",
+          "props": {
+            "header": {
+              "layout": "split",
+              "eyebrow": { "icon": "trending_up", "text": "Most In-Demand Orders", "color": "tertiary-container" },
+              "heading": "Most Searched Starbucks Drinks & Prices"
+            },
+            "source": {
+              "collection": "menu-items",
+              "filter": [ { "field": "featured", "op": "eq", "value": true } ],
+              "sort": { "by": "manual" }
+            },
+            "sort": {
+              "label": "Sort by:",
+              "options": [
+                { "label": "Most Popular", "by": "manual" },
+                { "label": "Price (Lowest first)", "by": "prices.grande", "dir": "asc" },
+                { "label": "Calories (Lowest first)", "by": "calories", "dir": "asc" }
+              ]
+            },
+            "columns": { "base": 1, "md": 2, "lg": 3 },
+            "card": {
+              "variant": "product",
+              "image": "image",
+              "badges": {
+                "topLeft": [
+                  { "text": "{calories} Cal (Grande)", "style": "glass", "color": "primary" },
+                  { "field": "tag" }
+                ],
+                "bottomRight": [
+                  { "text": "{caffeine}", "style": "glass", "color": "secondary" }
+                ]
+              },
+              "title": "name",
+              "description": "description",
+              "priceMatrix": {
+                "field": "prices",
+                "caption": "{priceCaption}",
+                "columnLabel": "Avg US Price",
+                "highlight": "grande",
+                "labelMode": "auto",
+                "format": "currency"
+              }
+            },
+            "emptyState": "No items match your search."
+          },
+          "style": { "paddingY": "lg" }
+        },
+
+        {
+          "id": "category-explorer",
+          "type": "cardGrid",
+          "props": {
+            "header": {
+              "layout": "split",
+              "eyebrow": "Browse By Department",
+              "heading": "Full 2025 Menu Categories & Typical Price Ranges",
+              "description": "All baseline costs reflect regular store retail averages before regional municipal sales tax and custom milk modifications."
+            },
+            "columns": { "base": 1, "md": 2, "lg": 5 },
+            "card": { "variant": "tile" },
+            "items": [
+              { "media": { "type": "icon", "name": "coffee_maker", "background": "primary-container/10", "color": "primary" }, "title": "Hot Coffees", "text": "Pike Place®, Blonde Roast, Dark Roast & Caffè Americano.", "footer": { "label": "Price Range", "value": "$2.95 – $5.85" } },
+              { "media": { "type": "icon", "name": "water_drop", "background": "primary-container/10", "color": "primary" }, "title": "Cold Brew & Nitro", "text": "Nitro Taps, Salted Caramel Cold Foam & Vanilla Cream Brews.", "footer": { "label": "Price Range", "value": "$4.45 – $6.25" } },
+              { "media": { "type": "icon", "name": "local_cafe", "background": "primary-container/10", "color": "primary" }, "title": "Espresso & Lattes", "text": "Flat Whites, Caffè Lattes, Mochas, Cortados & Macchiatos.", "footer": { "label": "Price Range", "value": "$4.25 – $6.75" } },
+              { "media": { "type": "icon", "name": "blender", "background": "primary-container/10", "color": "primary" }, "title": "Frappuccino®", "text": "Caramel Ribbon Crunch, Mocha Cookie Crumble & Crème bases.", "footer": { "label": "Price Range", "value": "$5.25 – $7.25" } },
+              { "media": { "type": "icon", "name": "bolt", "background": "primary-container/10", "color": "primary" }, "title": "Refreshers® & Energy", "text": "Mango Dragonfruit, Strawberry Açaí, Pink Drink & Energy Spark.", "footer": { "label": "Price Range", "value": "$4.45 – $6.45" } },
+              { "media": { "type": "icon", "name": "emoji_food_beverage", "background": "primary-container/10", "color": "primary" }, "title": "Teas & Lemonades", "text": "Iced Green Tea Lemonade, Chai Latte & Royal English Breakfast.", "footer": { "label": "Price Range", "value": "$3.45 – $5.45" } },
+              { "media": { "type": "icon", "name": "bakery_dining", "background": "primary-container/10", "color": "primary" }, "title": "Breakfast Sandwiches", "text": "Bacon Gouda, Double-Smoked Bacon, Impossible™ & Turkey Bacon.", "footer": { "label": "Price Range", "value": "$4.45 – $6.75" } },
+              { "media": { "type": "icon", "name": "egg", "background": "primary-container/10", "color": "primary" }, "title": "Sous Vide Egg Bites", "text": "Bacon & Gruyère, Egg White & Roasted Red Pepper, Kale & Mushroom.", "footer": { "label": "Price Range", "value": "$4.95 – $5.45" } },
+              { "media": { "type": "icon", "name": "cake", "background": "primary-container/10", "color": "primary" }, "title": "Bakery & Cake Pops", "text": "Iced Lemon Loaf, Butter Croissant, Pumpkin Loaf, and Birthday Cake Pops.", "footer": { "label": "Price Range", "value": "$2.95 – $4.95" } },
+              { "media": { "type": "icon", "name": "lunch_dining", "background": "primary-container/10", "color": "primary" }, "title": "Lunch & Protein Boxes", "text": "Tomato Mozzarella Panini, Eggs & Cheddar Box, Chicken Bowls.", "footer": { "label": "Price Range", "value": "$6.45 – $8.95" } }
+            ]
+          },
+          "style": { "width": "full", "background": "surface-container-low", "paddingY": "xl", "marginY": "lg" }
+        },
+
+        {
+          "id": "price-matrix",
+          "type": "dataTable",
+          "props": {
+            "header": {
+              "layout": "split",
+              "eyebrow": "Data-Dense Reference Sheet",
+              "heading": "2025 Starbucks Multi-Size Price Matrix"
+            },
+            "source": {
+              "collection": "menu-items",
+              "filter": [ { "field": "inPriceTable", "op": "eq", "value": true } ],
+              "sort": { "by": "manual" }
+            },
+            "filter": {
+              "label": "Filter by Department:",
+              "field": "category",
+              "allLabel": "All Catalog Items (Sampled)",
+              "options": [
+                { "label": "Hot Coffees", "values": ["hot-coffee"] },
+                { "label": "Cold Brews", "values": ["cold-brew"] },
+                { "label": "Espresso & Lattes", "values": ["espresso"] },
+                { "label": "Refreshers", "values": ["refreshers"] },
+                { "label": "Frappuccinos", "values": ["frappuccino"] },
+                { "label": "Breakfast & Bakery", "values": ["breakfast", "bakery"] }
+              ]
+            },
+            "columns": [
+              { "label": "Item Name", "field": "name", "emphasis": true, "dot": { "field": "dotColor" } },
+              { "label": "Category", "field": "category", "format": "label", "tone": "muted" },
+              { "label": "Tall (12oz)", "field": "prices.tall", "format": "currency", "align": "center" },
+              { "label": "Grande (16oz)", "field": "prices.grande", "format": "currency", "align": "center", "highlight": true, "suffix": " ({unit})" },
+              { "label": "Venti (20/24oz)", "field": "prices.venti", "format": "currency", "align": "center" },
+              { "label": "Trenta (30oz)", "field": "prices.trenta", "format": "currency", "align": "center" },
+              { "label": "Grande Cal", "field": "calories", "format": "number", "suffix": " Cal", "align": "right", "tone": "muted" }
+            ],
+            "emptyCell": "—",
+            "striped": true,
+            "footer": {
+              "start": "Displaying sampled baseline price data • Verified bi-weekly",
+              "end": "Standard milk: 2% Dairy • Syrups standard 3/4/5/6 pumps"
+            }
+          },
+          "style": { "paddingY": "xl" }
+        },
+
+        {
+          "id": "add-ons",
+          "type": "columns",
+          "props": {
+            "gap": "xl",
+            "alignItems": "center",
+            "stackBelow": "lg",
+            "columns": [
+              {
+                "span": 5,
+                "blocks": [
+                  {
+                    "type": "textContent",
+                    "props": {
+                      "eyebrow": { "icon": "tune", "text": "Custom Modification Pricing", "color": "primary" },
+                      "heading": "What Do Starbucks Add-Ins & Customizations Cost?",
+                      "body": "Personalizing your drink with non-dairy milks, sweet cold foam tops, extra espresso shots, or seasonal syrup pumps alters your final register price. Here are the 2025 standard store surcharges."
+                    }
+                  },
+                  {
+                    "type": "callout",
+                    "props": {
+                      "tone": "neutral",
+                      "icon": { "name": "tips_and_updates", "color": "secondary" },
+                      "title": "Money-Saving Pro Tip:",
+                      "text": "Syrup charges are billed once per flavor category regardless of whether you request 2 pumps or 6 pumps in the same beverage."
+                    }
+                  }
+                ]
+              },
+              {
+                "span": 7,
+                "blocks": [
+                  {
+                    "type": "priceList",
+                    "props": {
+                      "columns": { "base": 1, "sm": 2 },
+                      "items": [
+                        { "lead": { "text": "1x", "background": "primary/10", "color": "primary" }, "title": "Extra Espresso Shot", "subtitle": "Signature or Blonde roast", "price": "+$1.00" },
+                        { "lead": { "icon": "grass", "background": "secondary-fixed", "color": "secondary" }, "title": "Plant-Based Milk", "subtitle": "Oat, Almond, Soy, Coconut", "price": "+$0.70 – $0.80" },
+                        { "lead": { "icon": "opacity", "background": "tertiary-fixed", "color": "tertiary" }, "title": "Flavored Syrups", "subtitle": "Vanilla, Caramel, Hazelnut", "price": "+$0.80" },
+                        { "lead": { "icon": "cloud", "background": "primary-fixed", "color": "primary" }, "title": "Cold Foam Topping", "subtitle": "Vanilla Sweet Cream / Salted", "price": "+$1.25" },
+                        { "lead": { "icon": "brush", "background": "surface-container", "color": "on-surface-variant" }, "title": "Extra Sauce Drizzle", "subtitle": "Caramel or Mocha drizzle", "price": "+$0.60" },
+                        { "lead": { "icon": "ice_skating", "background": "surface-container", "color": "on-surface-variant" }, "title": "Freeze-Dried Fruit", "subtitle": "Strawberry, Dragonfruit, Pineapple", "price": "+$0.50" }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "style": { "width": "full", "background": "surface-container-low", "paddingY": "xl" }
+        },
+
+        {
+          "id": "regional-prices",
+          "type": "columns",
+          "props": {
+            "gap": "xl",
+            "alignItems": "center",
+            "stackBelow": "lg",
+            "columns": [
+              {
+                "span": 6,
+                "blocks": [
+                  {
+                    "type": "textContent",
+                    "props": {
+                      "eyebrow": "US Economics & Pricing Variations",
+                      "heading": "Why Do Starbucks Prices Differ Across States & Cities?",
+                      "body": "Starbucks does not use unified national pricing across all 16,000+ US locations. Drink and food costs are tiered based on municipal commercial lease overhead, local labor wage regulations, supply chain transit expenses, and store franchise licensing models.",
+                      "list": {
+                        "style": "numbered",
+                        "items": [
+                          "**Licensed vs Company-Operated:** Starbucks stores inside airports, Target stores, highway rest stops, and campus unions are operated by third-party franchisees who independently set 15% to 35% higher prices.",
+                          "**Metropolitan Cost Index:** Cities like New York, San Francisco, Honolulu, and Seattle have higher baseline pricing than midwestern or southeastern suburban drive-thru locations."
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "span": 6,
+                "blocks": [
+                  {
+                    "type": "comparisonBars",
+                    "props": {
+                      "title": "Grande Caffè Latte Cost by Metro (2025)",
+                      "note": "Sampled Data",
+                      "rows": [
+                        { "label": "New York City, NY (Manhattan)", "value": "$5.85 (+11%)", "percent": 95, "color": "primary" },
+                        { "label": "San Francisco / Bay Area, CA", "value": "$5.75 (+9%)", "percent": 91, "color": "primary" },
+                        { "label": "National US Median Store Average", "value": "$5.25 (Baseline)", "percent": 78, "color": "secondary" },
+                        { "label": "Dallas-Fort Worth, TX", "value": "$4.95 (-6%)", "percent": 70, "color": "outline" },
+                        { "label": "Major US Airport Kiosks (Terminal)", "value": "$6.65 (+26%)", "percent": 100, "color": "error", "valueColor": "error" }
+                      ]
+                    },
+                    "style": { "container": "panel", "radius": "xl", "padding": "md" }
+                  }
+                ]
+              }
+            ]
+          },
+          "style": { "container": "card", "radius": "2xl", "shadow": "md", "padding": "xl", "marginY": "xl" }
+        },
+
+        {
+          "id": "faq",
+          "type": "faq",
+          "props": {
+            "header": {
+              "layout": "center",
+              "eyebrow": "Consumer Reference Library",
+              "heading": "Starbucks Menu & Pricing Frequently Asked Questions",
+              "description": "Clear, independent answers to commonly asked questions regarding pricing policies, cups, sizing, and secret cost tips."
+            },
+            "variant": "cards",
+            "columns": { "base": 1, "md": 2 },
+            "icon": { "name": "help", "color": "primary" },
+            "schemaMarkup": true,
+            "items": [
+              {
+                "question": "Why do Starbucks prices vary by US state and city?",
+                "answer": "Prices are adjusted algorithmically by market based on regional commercial real estate rents, state minimum wage rates, and operating distribution costs. A Grande latte in Manhattan or Hawaii will consistently cost more than the exact same drink ordered in Ohio or Texas."
+              },
+              {
+                "question": "What is the cheapest drink on the Starbucks menu?",
+                "answer": "The most affordable handcrafted beverages are the **Freshly Brewed Drip Coffee** (Short $2.85 / Tall $3.25) and hot brewed Teavana® teas ($3.25–$3.45). An iced Caffè Americano or solo espresso shot ($2.75) also rank among the lowest price items."
+              },
+              {
+                "question": "How often does Starbucks update their menu prices?",
+                "answer": "Starbucks historically evaluates and modifies menu item costs 1 to 3 times per calendar year, typically aligned with seasonal promotional rollouts in the Fall (PSL season) and the start of the fiscal year in early Spring."
+              },
+              {
+                "question": "Does Starbucks charge for water or ice customizations?",
+                "answer": "Triple-filtered tap water and ice cups remain complimentary at almost all corporate locations, though some licensed kiosk operators may impose a $0.25 to $0.50 cup sustainability fee. Ordering \"light ice\" or \"extra ice\" on espresso or tea drinks does not incur an upcharge."
+              }
+            ]
+          },
+          "style": { "paddingY": "xl" }
+        }
+      ]
+    }
+  ]
+}
