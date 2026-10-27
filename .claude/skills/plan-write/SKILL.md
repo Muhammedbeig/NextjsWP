@@ -9,7 +9,7 @@ argument-hint: "[plan name]"
 A written plan is complete enough that whoever does it never has to ask a design question.
 
 1. Pick the plan: $ARGUMENTS, or list the drafts from `plans/README.md` and ask which one.
-2. Read the plan, the plans under its Related, and the done plans in the same area. Read the rules for the code it touches: `backend/AGENTS.md` (and the docs it requires) for Go, `frontend/AGENTS.md` and `frontend/DESIGN.md` for the app, `landing/AGENTS.md`, `admin/AGENTS.md`.
+2. Read the plan, the plans under its Related, and the done plans in the same area. Read the rules for the code it touches: `AGENTS.md` at the repo root (and the docs it requires), and the sections of `SPEC.md` the plan names.
 3. Investigate without changing product code: reproduce the problem, read the code, run the failing command. Scratch files go in the scratchpad and are deleted afterwards.
 4. Fill in:
    - Cause: what is wrong and the evidence that proves it (file:line, command output, a reproduction). A guess is not a cause.
