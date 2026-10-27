@@ -27,11 +27,10 @@ _None._
 
 ## Next
 
-_None._
+- [core-foundation-auth-admin-shell](next/core-foundation-auth-admin-shell.md) — M1: Next.js app, database, login, empty admin (found 2026-10-27)
 
 ## Drafts
 
-- [core-foundation-auth-admin-shell](drafts/core-foundation-auth-admin-shell.md) — M1: Next.js app, database, login, empty admin (found 2026-10-27)
 - [blog-editor-and-authors](drafts/blog-editor-and-authors.md) — M2: no-code blog editor with authors and author pages (found 2026-10-27)
 - [theme-tokens-and-site-parts](drafts/theme-tokens-and-site-parts.md) — M3: design tokens, live customizer, header & footer builder (found 2026-10-27)
 - [builder-nested-block-page-builder](drafts/builder-nested-block-page-builder.md) — M4: visual page builder with nested, responsive blocks (found 2026-10-27)
