@@ -70,8 +70,24 @@ Files:
 
 ## Fixed
 
-Not yet.
+2026-10-29, in the commit that carries this report (trailer `Plan: core-foundation-auth-admin-shell`). Not pushed: the repo has no remote.
 
 ## Report
 
-Not started.
+2026-10-29, done; every Verify step passed.
+
+Differences from Change, and why:
+- Token helpers live in `src/lib/auth/token.ts` (pure, no Next imports) so the proxy and the tests can use them; `session.ts` re-exports them and holds the cookie functions.
+- `DATABASE_URL` is `file:./prisma/dev.db` (the plan said `file:./dev.db`): the Prisma CLI and the runtime adapter both resolve it from the project root, so this puts the file in `prisma/` as intended.
+- Added `src/lib/auth/safe-next.ts` with its own tests, `getCurrentUser()` in `guard.ts` (the login page uses it so a valid cookie for a deleted user can't loop between `/admin` and `/admin/login`), and the `server-only` package.
+- Dev tooling: ESLint 9 (eslint-config-next 16 flat config), Vitest 3, `tsx` for the seed, `dotenv` for `prisma.config.ts`. npm 11 skips install scripts by default, so `better-sqlite3`, `prisma`, `@prisma/engines`, `esbuild` and `unrs-resolver` are listed under `allowScripts` in package.json.
+- The C: drive was nearly full during install; the npm download cache was cleared to make room.
+
+Verify results:
+1. `npm install` OK; `prisma migrate dev --name init` created `prisma/migrations/20261029065430_init` and `prisma/dev.db`.
+2. `npm run db:seed` printed "Admin created: <email>", no password.
+3. `npm run lint`, `npm run typecheck`, `npm test` (10 tests in 4 files) and `npm run build` pass.
+4. In the browser: `/` shows "Site coming soon"; `/admin` logged out goes to `/admin/login?next=%2Fadmin`; a wrong password shows "Email or password is incorrect"; the seeded admin lands on `/admin` with the sidebar, name and role; Log out goes to `/admin/login` and `/admin` redirects again. No console errors.
+5. `node plans/check.mjs` passes.
+
+Left for later: nothing in M1. User management (`/admin/users`) is in `core-users-invites-password-reset`.

@@ -56,13 +56,13 @@
 
 | Layer | Choice | Why |
 |-------|--------|-----|
-| Framework | **Next.js 15 (App Router)** + React + TypeScript | Server Components for fast public pages; one codebase for admin + site |
+| Framework | **Next.js 16 (App Router)** + React 19 + TypeScript | Server Components for fast public pages; one codebase for admin + site |
 | Admin styling | **Tailwind CSS** | Fast admin UI development |
 | Site styling | **Theme engine → generated CSS** (CSS variables + token classes) | Templates can define any token names; no rebuild needed when the theme changes (§7.4) |
 | Rich-text editor | **TipTap** (ProseMirror) | Mature WYSIWYG, stores content as **JSON** |
 | Database | **Prisma ORM** — SQLite in dev, PostgreSQL in production | Zero-setup locally; production-ready later |
 | Validation | **Zod** (+ `zod-to-json-schema`) | One schema per block → validates templates, powers auto-generated editor forms, publishes a JSON Schema for template authors |
-| Auth | **Auth.js (NextAuth v5)** credentials provider, bcrypt-hashed passwords | Simple admin login; roles stored on user |
+| Auth | **Own email + password session**: signed JWT (`jose`) in an httpOnly cookie, bcrypt-hashed passwords | Simple admin login; roles stored on user. Auth.js v5 is still beta; it can be added later for OAuth logins |
 | Drag & drop | **dnd-kit** | Reordering blocks, columns, menu items, collection rows |
 | Icons | **Material Symbols** (default, matches many design tools) + **Lucide** | Icon field stores `{ set, name }`; Material Symbols loaded as a subset with only the icons a page uses |
 | Fonts | Any **Google Font** chosen in the theme, loaded at runtime via `<link>` with `display=swap` | `next/font` needs fonts known at build time; theme fonts are dynamic |
@@ -886,7 +886,7 @@ nextjsnocode/
 
 | Milestone | Scope | Done when |
 |-----------|-------|-----------|
-| **M1 — Foundation** | Next.js + Prisma (SQLite) + Auth.js, admin shell, seed admin | Can log in to `/admin` |
+| **M1 — Foundation** | Next.js + Prisma (SQLite) + login session, admin shell, seed admin | Can log in to `/admin` |
 | **M2 — Blog & Authors** | Post CRUD, TipTap editor, statuses, author profiles, multi-author bylines, author box & pages, `/blog` routes | Write & publish a post with two authors and a reviewer, without seeing code |
 | **M3 — Theme & Site Parts** | Token schema → CSS, Customizer with live preview, palettes, type scale, Header & Footer builder, menus | Changing the header color updates the live site; the reference header/footer can be built visually |
 | **M4 — Page Builder** | Block registry, nesting, styledText, responsive values, visibility, layout + content blocks, builder UI, undo/redo, patterns | Build & publish a landing page visually |
