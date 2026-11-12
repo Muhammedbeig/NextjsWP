@@ -30,7 +30,7 @@ Each list line has the form `- [<slug>](<folder>/<slug>.md) — <what it is> (fo
 
 ## Next
 
-_None._
+- [blog-editor-and-authors](next/blog-editor-and-authors.md) — M2: no-code blog editor with authors and author pages (found 2026-10-27)
 
 ## Drafts
 
@@ -51,7 +51,6 @@ _None._
 - [ai-writing-and-template-assistant](drafts/ai-writing-and-template-assistant.md) — AI assistant: write posts, SEO text and whole templates (found 2026-10-29)
 - [site-shop-simple-products](drafts/site-shop-simple-products.md) — Simple shop: products, cart and checkout (found 2026-10-29)
 - [core-plugins-and-multisite](drafts/core-plugins-and-multisite.md) — Plugin system and running several sites from one install (found 2026-10-29)
-- [blog-editor-and-authors](drafts/blog-editor-and-authors.md) — M2: no-code blog editor with authors and author pages (found 2026-10-27)
 - [theme-tokens-and-site-parts](drafts/theme-tokens-and-site-parts.md) — M3: design tokens, live customizer, header & footer builder (found 2026-10-27)
 - [builder-nested-block-page-builder](drafts/builder-nested-block-page-builder.md) — M4: visual page builder with nested, responsive blocks (found 2026-10-27)
 - [collections-data-blocks-and-filters](drafts/collections-data-blocks-and-filters.md) — M5: collections, data blocks, no-code search/filter/sort (found 2026-10-27)
