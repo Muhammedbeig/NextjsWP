@@ -26,11 +26,12 @@ Each list line has the form `- [<slug>](<folder>/<slug>.md) — <what it is> (fo
 
 ## Open
 
+- [blog-editor-and-authors](open/blog-editor-and-authors.md) — M2: no-code blog editor with authors and author pages (found 2026-10-27)
 - [core-foundation-auth-admin-shell](open/core-foundation-auth-admin-shell.md) — M1: Next.js app, database, login, empty admin (found 2026-10-27)
 
 ## Next
 
-- [blog-editor-and-authors](next/blog-editor-and-authors.md) — M2: no-code blog editor with authors and author pages (found 2026-10-27)
+_None._
 
 ## Drafts
 

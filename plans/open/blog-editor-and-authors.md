@@ -64,8 +64,24 @@ Files:
 
 ## Fixed
 
-Not yet.
+2026-11-12, in the commit that carries this report (trailer `Plan: blog-editor-and-authors`). Not pushed: the repo has no remote.
 
 ## Report
 
-Not started.
+2026-11-12, done; every Verify step passed.
+
+Differences from Change, and why:
+- The byline component is `src/authors/PostByline.tsx`, not `Byline.tsx`: Windows file names are case-insensitive and `byline.ts` already holds the rules.
+- Uploads are ignored as `/uploads/` (root only); a bare `uploads/` rule would also have hidden `src/app/uploads/`.
+- `/` and `/authors` render on request (`connection()`), so a build doesn't need a database; `/blog/[slug]` is cached for 60 s and revalidated on save.
+- Added `src/lib/url.ts`, `dates.ts`, `rss.ts`, `images.ts`, `settings.ts`, `src/components/ui/` (styles, ImageField, ChipsInput), `src/editor/commands.ts`, `SelectionMenu.tsx` (the bubble menu), and `expertise` in the author card query so Article authors carry `knowsAbout`.
+- `getCurrentUser()` now also returns `authorId` (the user's linked author), used by the permission rules.
+
+Bug found in verification and fixed: the second autosave of a post with a heading failed with "Cannot access toStringTag on the server. You cannot dot into a temporary client reference". Cause: ProseMirror builds node attrs with `Object.create(null)`; React's server-action encoding sends non-plain objects as temporary references, and Prisma crashed reading them. Fix: the editor hands out `JSON.parse(JSON.stringify(doc))` (`plainJson` in `src/editor/Editor.tsx`); noted in AGENTS.md.
+
+Verify results:
+1. Migration `20261112044501_blog_authors` applied; `npm run db:seed` printed the admin line and "Demo content created: 3 authors, 1 post".
+2. Lint, typecheck, `npm test` (34 tests in 11 files), build and `node plans/check.mjs` pass.
+3. Browser, as the seeded admin: New post → title, text, `/` menu heading, highlight from the bubble menu; autosave showed "Saved". Added Jane Doe (Author), Sam Lee (Co-author), Dr. Aisha Khan (Reviewer), category News, tag coffee; Publish → "Published", slug `best-coffee-shops-in-town`. `/blog/best-coffee-shops-in-town` shows "By Jane Doe and Sam Lee · Reviewed by Dr. Aisha Khan, RD · Nov 12, 2026 · 1 min read", the content with `<h3 id="our-top-pick">`, two author boxes; JSON-LD `author` = [Jane Doe, Sam Lee], `reviewedBy` = [Dr. Aisha Khan]. `/author/aisha-khan` lists both posts under "Reviewed by"; `/author/jane-doe` lists them as posts; `/author/jane-doe/rss.xml` is valid RSS. A new draft "Secret draft" returned 404 at `/blog/secret-draft` and 200 in the admin preview. Editing Sam Lee's credentials, expertise and full bio showed on `/author/sam-lee`. Upload API: a PNG returned 200 and was served as `image/png`; a fake PNG returned 415. The test draft and upload were removed afterwards.
+
+Not in this plan (by decision, see Change): embedding page blocks in posts (M4), revisions and slug redirects (M7), media library screen (M7), user management (`core-users-invites-password-reset`).

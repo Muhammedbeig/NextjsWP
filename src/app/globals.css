@@ -1,5 +1,82 @@
 @import "tailwindcss";
 
+/* Placeholder token colors until the theme engine (M3) generates them. */
+:root {
+  --color-primary: #1d4ed8;
+  --color-secondary: #7c3aed;
+  --color-accent: #db2777;
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #b91c1c;
+  --color-muted: #64748b;
+}
+
 body {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
+
+/* Rich text: the public post body, author bios and the editor itself. */
+.rich-text {
+  color: #1e293b;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+.rich-text > * + * { margin-top: 1.25em; }
+.rich-text h2 { margin-top: 2em; font-size: 1.75rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; scroll-margin-top: 1rem; }
+.rich-text h3 { margin-top: 1.75em; font-size: 1.375rem; font-weight: 650; line-height: 1.35; scroll-margin-top: 1rem; }
+.rich-text h4 { margin-top: 1.5em; font-size: 1.125rem; font-weight: 650; scroll-margin-top: 1rem; }
+.rich-text a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 2px; }
+.rich-text ul { list-style: disc; padding-left: 1.5em; }
+.rich-text ol { list-style: decimal; padding-left: 1.5em; }
+.rich-text li + li { margin-top: 0.35em; }
+.rich-text li > p { margin: 0; }
+.rich-text blockquote { border-left: 4px solid #cbd5e1; padding-left: 1em; color: #475569; font-style: italic; }
+.rich-text code { background: #f1f5f9; border-radius: 4px; padding: 0.1em 0.35em; font-size: 0.9em; }
+.rich-text pre { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 1em; overflow-x: auto; font-size: 0.9rem; line-height: 1.6; }
+.rich-text pre code { background: none; padding: 0; color: inherit; }
+.rich-text hr { border: 0; border-top: 1px solid #e2e8f0; margin: 2.5em 0; }
+.rich-text img { max-width: 100%; height: auto; border-radius: 8px; }
+.rich-text mark { background: #fef08a; border-radius: 2px; padding: 0 0.1em; }
+.rich-text table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 1rem; }
+.rich-text th, .rich-text td { border: 1px solid #e2e8f0; padding: 0.5em 0.75em; text-align: left; vertical-align: top; min-width: 6em; }
+.rich-text th { background: #f8fafc; font-weight: 600; }
+.rich-text th > p, .rich-text td > p { margin: 0; }
+.rich-text .callout { border-radius: 8px; padding: 1em 1.25em; border-left: 4px solid; }
+.rich-text .callout > * + * { margin-top: 0.75em; }
+.rich-text .callout-info { background: #eff6ff; border-color: #3b82f6; }
+.rich-text .callout-tip { background: #f0fdf4; border-color: #22c55e; }
+.rich-text .callout-warning { background: #fffbeb; border-color: #f59e0b; }
+.rich-text .video-embed { position: relative; aspect-ratio: 16 / 9; }
+.rich-text .video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 8px; }
+
+.tc-primary { color: var(--color-primary); }
+.tc-secondary { color: var(--color-secondary); }
+.tc-accent { color: var(--color-accent); }
+.tc-success { color: var(--color-success); }
+.tc-warning { color: var(--color-warning); }
+.tc-danger { color: var(--color-danger); }
+.tc-muted { color: var(--color-muted); }
+
+.swatch-primary { background: var(--color-primary); }
+.swatch-secondary { background: var(--color-secondary); }
+.swatch-accent { background: var(--color-accent); }
+.swatch-success { background: var(--color-success); }
+.swatch-warning { background: var(--color-warning); }
+.swatch-danger { background: var(--color-danger); }
+.swatch-muted { background: var(--color-muted); }
+
+/* Editor-only */
+.ProseMirror p.is-editor-empty:first-child::before,
+.ProseMirror .is-empty::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: #94a3b8;
+  pointer-events: none;
+}
+.ProseMirror .selectedCell { background: #e0f2fe; }
+.ProseMirror img.ProseMirror-selectednode,
+.ProseMirror .video-embed.ProseMirror-selectednode { outline: 3px solid #60a5fa; border-radius: 8px; }
+.ProseMirror .video-embed iframe { pointer-events: none; }
+.ProseMirror .tableWrapper { overflow-x: auto; }

@@ -15,12 +15,119 @@ enum Role {
   AUTHOR
 }
 
+enum Status {
+  DRAFT
+  REVIEW
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum AuthorRole {
+  AUTHOR
+  CO_AUTHOR
+  CONTRIBUTOR
+  EDITOR
+  REVIEWER
+  FACT_CHECKER
+  PHOTOGRAPHER
+}
+
 model User {
   id           String   @id @default(cuid())
   email        String   @unique
   name         String
   passwordHash String
   role         Role     @default(AUTHOR)
+  author       Author?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+}
+
+model Author {
+  id          String       @id @default(cuid())
+  slug        String       @unique
+  name        String
+  avatar      String?
+  jobTitle    String?
+  shortBio    String?
+  bio         Json? // TipTap doc, used on the author page
+  expertise   Json? // string[] (SQLite has no arrays)
+  credentials String?
+  location    String?
+  socials     Json? // { website, x, linkedin, instagram, youtube, github, email }
+  seo         Json?
+  user        User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userId      String?      @unique // null = guest author (no login)
+  posts       PostAuthor[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model PostAuthor {
+  post     Post       @relation(fields: [postId], references: [id], onDelete: Cascade)
+  postId   String
+  author   Author     @relation(fields: [authorId], references: [id])
+  authorId String
+  role     AuthorRole @default(AUTHOR)
+  order    Int        @default(0)
+
+  @@id([postId, authorId, role])
+  @@index([authorId])
+}
+
+model Post {
+  id             String       @id @default(cuid())
+  title          String
+  slug           String       @unique
+  excerpt        String?
+  content        Json // TipTap document JSON
+  coverImage     String?
+  status         Status       @default(DRAFT)
+  publishedAt    DateTime?
+  scheduledFor   DateTime?
+  lastReviewedAt DateTime?
+  showUpdatedAt  Boolean      @default(true)
+  showToc        Boolean      @default(false)
+  createdById    String
+  authors        PostAuthor[]
+  categories     Category[]
+  tags           Tag[]
+  seo            Json? // { title, description, ogImage, noindex }
+  updatedAt      DateTime     @updatedAt
+  createdAt      DateTime     @default(now())
+
+  @@index([status, publishedAt])
+}
+
+model Category {
+  id    String @id @default(cuid())
+  name  String
+  slug  String @unique
+  posts Post[]
+}
+
+model Tag {
+  id    String @id @default(cuid())
+  name  String
+  slug  String @unique
+  posts Post[]
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  url       String
+  filename  String
+  mimeType  String
+  width     Int?
+  height    Int?
+  alt       String?
+  size      Int
+  sourceUrl String?
+  createdAt DateTime @default(now())
+}
+
+model Setting {
+  key   String @id
+  value Json
 }
