@@ -30,6 +30,12 @@ async function main() {
     });
     console.log(`Admin ${existing ? "updated" : "created"}: ${email}`);
     await seedDemo(db, email);
+    if ((await db.menu.count()) === 0) {
+      await db.menu.create({
+        data: { id: "main", name: "Main menu", items: [{ label: "Blog", href: "/blog" }, { label: "Authors", href: "/authors" }] },
+      });
+      console.log("Main menu created");
+    }
   } finally {
     await db.$disconnect();
   }

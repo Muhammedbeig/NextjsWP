@@ -53,8 +53,22 @@ Tests: every schema accepts the reference template parts and rejects CSS-injecti
 
 ## Fixed
 
-Not yet.
+2026-11-18, in the commit that carries this report (trailer `Plan: theme-tokens-and-site-parts`). Not pushed: the repo has no remote.
 
 ## Report
 
-Not started.
+2026-11-18, done. Verify steps 1–3 passed except the reference-template load (see the end of this list).
+
+Differences from Change, and why:
+- Scale keys (spacing, radius, shadows, text styles) use a looser pattern (`2xl`, `marginMobile`) than color token names; the reference template needs both.
+- The palette generator matches perceptual tone (L*) by luminance instead of plain HSL lightness, because HSL gave a yellow seed a `primary` with 3.1:1 contrast against `on-primary`.
+- The builder preview renders the real header/footer components into an iframe through a portal, so the phone width triggers the mobile layout (media queries follow the frame, not the window).
+- In the header, the search box hides below tablet width by default and appears in the mobile drawer; side-scrolling sub-nav rows flatten sub-items, because dropdowns would be clipped there.
+- The site layout title uses `absolute` so the home page isn't "Site · Site".
+- Next.js upgraded 16.4.3 → 16.4.6 (and eslint-config-next): `next build` stopped on a published security advisory for 16.4.3.
+
+Verify results:
+1. Migration `theme_site_menus` applied; seed printed "Main menu created". (The running dev server needed a restart to see the new model; noted in AGENTS.md.)
+2. Lint, typecheck, tests (45 in 13 files, including the reference theme/site/menus parsing unchanged and injection attempts rejected), build and `node plans/check.mjs` pass.
+3. Browser: in `/admin/appearance`, changing the header color made the preview iframe's header `rgb(123, 30, 58)` without a reload; the contrast warning showed "Header text on header: 1.7:1" until the header text was set to white; Save → `/` header background `rgb(123, 30, 58)`, text white, Inter font. Menus: created "Topics" with News and a Coffee sub-item, saved. Header & footer builder: layout logo-search-actions, announcement bar with an item, search box, a Subscribe button and the Topics second row all showed in the live preview; footer switched to link columns with a column. Saved a layout change and `/blog` used it with "Blog" marked as the current page.
+- Not done here: loading the reference template's theme/site/menus onto the running site and comparing at 1280/375 px. The schemas accept it unchanged (test); rendering it on the site is part of the Starbucks homepage work that follows.

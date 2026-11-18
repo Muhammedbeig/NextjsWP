@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth/guard";
 import { db } from "@/lib/db";
-import { getBylineSettings } from "@/lib/settings";
+import { getBylineSettings, getTheme } from "@/lib/settings";
+import { ThemeStyle } from "@/site-parts/ThemeStyle";
 import { canViewPost } from "@/posts/permissions";
 import { postInclude } from "@/posts/queries";
 import { PostView } from "@/posts/PostView";
@@ -18,10 +19,11 @@ export default async function PreviewPostPage({ params }: { params: Promise<{ id
   if (!post || !canViewPost(user, { createdById: post.createdById, status: post.status, authorIds: post.authors.map((a) => a.authorId) })) {
     notFound();
   }
-  const settings = await getBylineSettings();
+  const [settings, theme] = await Promise.all([getBylineSettings(), getTheme()]);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="site min-h-screen">
+      <ThemeStyle theme={theme} />
       <div className="sticky top-0 z-10 flex items-center justify-between gap-4 bg-amber-100 px-4 py-2 text-sm text-amber-900">
         <span>
           Preview · {STATUS_LABEL[post.status]}

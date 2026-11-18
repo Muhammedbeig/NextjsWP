@@ -11,7 +11,7 @@ export function SocialLinks({ socials }: { socials: unknown }) {
     <ul className="flex flex-wrap gap-3 text-sm">
       {links.map(({ key, href }) => (
         <li key={key}>
-          <a href={href} rel="noopener noreferrer me" target={key === "email" ? undefined : "_blank"} className="text-slate-600 underline-offset-2 hover:underline">
+          <a href={href} rel="noopener noreferrer me" target={key === "email" ? undefined : "_blank"} className="text-muted underline-offset-2 hover:underline">
             {SOCIAL_LABEL[key]}
           </a>
         </li>

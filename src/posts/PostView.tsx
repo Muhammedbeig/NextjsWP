@@ -31,14 +31,14 @@ export function PostView({ post, settings }: { post: FullPost; settings: BylineS
         {post.categories.length > 0 && (
           <p className="flex flex-wrap gap-2 text-sm font-semibold uppercase tracking-wide">
             {post.categories.map((c) => (
-              <Link key={c.slug} href={`/blog/category/${c.slug}`} className="text-[var(--color-primary)] hover:underline">
+              <Link key={c.slug} href={`/blog/category/${c.slug}`} className="text-accent hover:underline">
                 {c.name}
               </Link>
             ))}
           </p>
         )}
-        <h1 className="text-4xl font-bold tracking-tight md:text-5xl">{post.title || "Untitled"}</h1>
-        {post.excerpt && <p className="text-xl text-slate-600">{post.excerpt}</p>}
+        <h1 className="t-h1">{post.title || "Untitled"}</h1>
+        {post.excerpt && <p className="t-body text-muted">{post.excerpt}</p>}
         {settings.position !== "bottom" && byline}
       </header>
 
@@ -48,12 +48,12 @@ export function PostView({ post, settings }: { post: FullPost; settings: BylineS
       )}
 
       {showToc && (
-        <nav aria-label="Table of contents" className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-5">
+        <nav aria-label="Table of contents" className="mt-8 rounded-xl border border-line bg-card p-5">
           <p className="mb-2 font-semibold">Contents</p>
           <ol className="space-y-1 text-sm">
             {toc.map((item) => (
               <li key={item.id} style={{ paddingLeft: `${(item.level - 2) * 1}rem` }}>
-                <a href={`#${item.id}`} className="text-slate-700 hover:underline">
+                <a href={`#${item.id}`} className="text-fg hover:underline">
                   {item.text}
                 </a>
               </li>
@@ -68,7 +68,7 @@ export function PostView({ post, settings }: { post: FullPost; settings: BylineS
         <ul aria-label="Tags" className="mt-8 flex flex-wrap gap-2">
           {post.tags.map((t) => (
             <li key={t.slug}>
-              <Link href={`/blog/tag/${t.slug}`} className="rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-700 hover:bg-slate-200">
+              <Link href={`/blog/tag/${t.slug}`} className="rounded-full bg-fg/5 px-3 py-1 text-sm text-fg hover:bg-fg/10">
                 #{t.name}
               </Link>
             </li>
@@ -76,7 +76,7 @@ export function PostView({ post, settings }: { post: FullPost; settings: BylineS
         </ul>
       )}
 
-      {settings.position !== "top" && <div className="mt-8 border-t border-slate-200 pt-6">{byline}</div>}
+      {settings.position !== "top" && <div className="mt-8 border-t border-line pt-6">{byline}</div>}
 
       {writers.length > 0 && (
         <div className="mt-10 space-y-4">

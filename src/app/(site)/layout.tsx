@@ -1,28 +1,37 @@
-import Link from "next/link";
+import type { Metadata } from "next";
+import { getMenus, getSiteConfig, getTheme } from "@/lib/settings";
+import { siteIcons } from "@/site-parts/icons";
+import { SiteFooter } from "@/site-parts/SiteFooter";
+import { SiteHeader } from "@/site-parts/SiteHeader";
+import { ThemePreviewListener } from "@/site-parts/ThemePreviewListener";
+import { ThemeStyle } from "@/site-parts/ThemeStyle";
 
-// Plain site chrome until the header & footer builder lands (M3).
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSiteConfig();
+  return {
+    title: { absolute: site.title, template: `%s · ${site.title}` },
+    description: site.tagline || undefined,
+    icons: site.favicon ? { icon: site.favicon } : undefined,
+  };
+}
+
+// Theme, header and footer come from Setting["theme"], Setting["site"] and the menus (SPEC.md §7).
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const [theme, site, menus] = await Promise.all([getTheme(), getSiteConfig(), getMenus()]);
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="border-b border-slate-200">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4">
-          <Link href="/" className="text-lg font-bold tracking-tight">
-            NoCode CMS
-          </Link>
-          <nav aria-label="Main" className="flex gap-5 text-sm font-medium text-slate-700">
-            <Link href="/blog" className="hover:text-slate-950">
-              Blog
-            </Link>
-            <Link href="/authors" className="hover:text-slate-950">
-              Authors
-            </Link>
-          </nav>
+    <>
+      <ThemeStyle theme={theme} icons={siteIcons(site)} />
+      <div lang={site.lang} className="site flex min-h-screen flex-col">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-card focus:px-3 focus:py-2">
+          Skip to content
+        </a>
+        <SiteHeader header={site.header} siteTitle={site.title} menus={menus} colors={theme.colors} />
+        <div id="main" className="flex-1">
+          {children}
         </div>
-      </header>
-      <div className="flex-1">{children}</div>
-      <footer className="border-t border-slate-200 py-8 text-center text-sm text-slate-500">
-        © {new Date().getFullYear()} NoCode CMS
-      </footer>
-    </div>
+        <SiteFooter footer={site.footer} siteTitle={site.title} menus={menus} colors={theme.colors} />
+      </div>
+      <ThemePreviewListener />
+    </>
   );
 }

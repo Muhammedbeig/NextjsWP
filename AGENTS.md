@@ -7,11 +7,11 @@ How to work in this repo. The product spec is [SPEC.md](SPEC.md); work is tracke
 | Piece | Version | Notes |
 |-------|---------|-------|
 | Node | ≥ 24 | npm 11 (install scripts must be listed under `allowScripts` in package.json) |
-| Next.js | 16.4.3 | App Router, `src/` dir, Turbopack. Route guard lives in `src/proxy.ts` (Next 16's name for middleware) |
+| Next.js | 16.4.6 | App Router, `src/` dir, Turbopack. Route guard lives in `src/proxy.ts` (Next 16's name for middleware). `next build` refuses versions with known advisories: upgrade the patch version when it says so |
 | React | 19.3.1 | |
 | TypeScript | 6.0.3 | Not 7 yet: Next's type check and ESLint's parser use the TS JS API |
 | Prisma | 7.10.1 | Config in `prisma.config.ts`; client generated to `src/generated/prisma` (gitignored); SQLite through `@prisma/adapter-better-sqlite3` |
-| Tailwind CSS | 4.3 | Admin UI only. The public site will use the theme engine (SPEC.md §7) |
+| Tailwind CSS | 4.3 | Admin UI, plus site role utilities (`text-fg`, `bg-card`, `border-line`, `text-accent`, …) mapped to theme vars in `globals.css` |
 | Zod | 4 | Validate every form and server action input |
 | Auth | own | `jose` JWT in the `nc_session` cookie + `bcryptjs` (cost 12) |
 | Tests | Vitest 3 | `src/**/*.test.ts` |
@@ -29,6 +29,8 @@ src/app/api/uploads  image upload (session + same-origin); src/app/uploads/ serv
 src/editor/          TipTap: extensions.ts (the one schema), nodes/, render.ts (server HTML), Editor.tsx + menus
 src/posts/           status/visibility, permissions (pure), schema (zod), queries, PostView, PostList
 src/authors/         byline rules + settings, profile fields, JSON-LD, Byline/AuthorBox components
+src/theme/           theme schema + typed values, defaults, palette generator/contrast, presets, fonts, toCss (pure)
+src/site-parts/      site/header/footer/menu schemas, SiteHeader/SiteFooter (shared by site and builder), ThemeStyle
 src/lib/             db, auth/, slug, url, sanitize, storage, images, settings, rss, json-ld, dates
 src/components/ui/   shared admin styles and inputs
 ```
@@ -58,6 +60,8 @@ First run: copy `.env.example` to `.env`, fill it in, then `npm install`, `npm r
 - **Rich-text JSON from the browser** must be plain JSON before it reaches a server action (`plainJson` in `Editor.tsx`): ProseMirror attrs have a null prototype and otherwise arrive as unreadable temporary references.
 - **Uploads** go through `processImage` (bytes decide the format; re-encoded) and `src/lib/storage.ts`; never write user files anywhere else.
 - **Windows file names are case-insensitive**: don't create `Foo.tsx` next to `foo.ts`.
+- **Theme and site values are typed** (`src/theme/values.ts`): add a new style value only with a strict pattern and a test that rejects CSS injection. Public components use role utilities or `t-<role>` type classes, never fixed colors. Generated theme CSS lives in `@layer base/components`, so keep site CSS in layers too or it overrides the theme.
+- **After `prisma migrate`, restart the dev server**: the cached Prisma client lacks new models until then.
 - Match the surrounding code; small files; server code imports `server-only`.
 
 ## Before committing

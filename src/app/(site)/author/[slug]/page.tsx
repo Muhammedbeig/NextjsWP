@@ -48,16 +48,16 @@ export default async function AuthorPage({ params, searchParams }: Props) {
       <header className="flex flex-col gap-5 sm:flex-row sm:items-center">
         <Avatar name={author.name} src={author.avatar} size={112} />
         <div className="space-y-2">
-          <h1 className="text-3xl font-bold tracking-tight">
+          <h1 className="t-h1">
             {author.name}
-            {author.credentials && <span className="text-xl font-normal text-slate-500">, {author.credentials}</span>}
+            {author.credentials && <span className="text-xl font-normal text-muted">, {author.credentials}</span>}
           </h1>
-          {author.jobTitle && <p className="text-lg text-slate-600">{author.jobTitle}</p>}
-          {author.location && <p className="text-sm text-slate-500">{author.location}</p>}
+          {author.jobTitle && <p className="t-body text-muted">{author.jobTitle}</p>}
+          {author.location && <p className="text-sm text-muted">{author.location}</p>}
           {expertise.length > 0 && (
             <ul aria-label="Expertise" className="flex flex-wrap gap-2">
               {expertise.map((e) => (
-                <li key={e} className="rounded-full bg-slate-100 px-3 py-0.5 text-sm text-slate-700">
+                <li key={e} className="rounded-full bg-fg/5 px-3 py-0.5 text-sm text-fg">
                   {e}
                 </li>
               ))}
@@ -70,18 +70,18 @@ export default async function AuthorPage({ params, searchParams }: Props) {
       {bio ? (
         <div className="rich-text mt-8" dangerouslySetInnerHTML={{ __html: bio }} />
       ) : (
-        author.shortBio && <p className="mt-8 text-lg text-slate-700">{author.shortBio}</p>
+        author.shortBio && <p className="mt-8 text-lg text-fg">{author.shortBio}</p>
       )}
 
       <section className="mt-12">
-        <h2 className="text-2xl font-bold tracking-tight">Posts by {author.name}</h2>
+        <h2 className="t-h2">Posts by {author.name}</h2>
         <PostList posts={written.posts} empty="No posts yet." />
         <Pagination page={written.page} pages={written.pages} base={`/author/${author.slug}`} />
       </section>
 
       {reviewed.posts.length > 0 && page === 1 && (
         <section className="mt-12">
-          <h2 className="text-2xl font-bold tracking-tight">Reviewed by {author.name}</h2>
+          <h2 className="t-h2">Reviewed by {author.name}</h2>
           <PostList posts={reviewed.posts} />
         </section>
       )}

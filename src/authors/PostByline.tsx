@@ -10,7 +10,7 @@ function Names({ people }: { people: Person[] }) {
   return people.map((p, i) => (
     <Fragment key={p.id}>
       {i > 0 && (i === people.length - 1 ? " and " : ", ")}
-      <Link href={`/author/${p.slug}`} className="font-medium text-slate-900 hover:underline">
+      <Link href={`/author/${p.slug}`} className="font-medium text-fg hover:underline">
         {p.name}
       </Link>
     </Fragment>
@@ -52,7 +52,7 @@ export function Byline({
   if (settings.showReadingTime) parts.push(<span key="rt">{readingMinutes} min read</span>);
 
   return (
-    <div className="flex flex-wrap items-center gap-3 text-sm text-slate-600">
+    <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
       {settings.showAvatars && g.writers.length > 0 && (
         <span className="flex -space-x-2">
           {g.writers.slice(0, 3).map((a) => (

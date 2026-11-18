@@ -131,3 +131,10 @@ model Setting {
   key   String @id
   value Json
 }
+
+model Menu {
+  id        String   @id // e.g. "main", "category-nav", "footer-legal"
+  name      String
+  items     Json // MenuItem[] (src/site-parts/menus.ts)
+  updatedAt DateTime @updatedAt
+}

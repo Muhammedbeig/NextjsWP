@@ -22,9 +22,9 @@ const NAV: { group: string; items: NavItem[] }[] = [
     group: "Design",
     items: [
       { label: "Templates", href: "/admin/templates", ready: false },
-      { label: "Appearance", href: "/admin/appearance", ready: false },
-      { label: "Header & footer", href: "/admin/appearance/header-footer", ready: false },
-      { label: "Menus", href: "/admin/menus", ready: false },
+      { label: "Appearance", href: "/admin/appearance", ready: true, roles: ["ADMIN"] },
+      { label: "Header & footer", href: "/admin/appearance/header-footer", ready: true, roles: ["ADMIN"] },
+      { label: "Menus", href: "/admin/menus", ready: true, roles: ["ADMIN"] },
       { label: "Patterns", href: "/admin/patterns", ready: false },
     ],
   },

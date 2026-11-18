@@ -17,8 +17,8 @@ export default async function TagPage({ params, searchParams }: Props) {
   const { posts, page, pages } = await listPublicPosts({ tags: { some: { id: tag.id } } }, pageNumber((await searchParams).page));
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">
-      <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">Tag</p>
-      <h1 className="text-3xl font-bold tracking-tight">#{tag.name}</h1>
+      <p className="text-sm font-semibold uppercase tracking-wide text-muted">Tag</p>
+      <h1 className="t-h1">#{tag.name}</h1>
       <PostList posts={posts} empty="No posts with this tag yet." />
       <Pagination page={page} pages={pages} base={`/blog/tag/${tag.slug}`} />
     </main>

@@ -26,15 +26,17 @@ Each list line has the form `- [<slug>](<folder>/<slug>.md) — <what it is> (fo
 
 ## Open
 
+- [theme-tokens-and-site-parts](open/theme-tokens-and-site-parts.md) — M3: design tokens, live customizer, header & footer builder (found 2026-10-27)
 - [blog-editor-and-authors](open/blog-editor-and-authors.md) — M2: no-code blog editor with authors and author pages (found 2026-10-27)
 - [core-foundation-auth-admin-shell](open/core-foundation-auth-admin-shell.md) — M1: Next.js app, database, login, empty admin (found 2026-10-27)
 
 ## Next
 
-- [theme-tokens-and-site-parts](next/theme-tokens-and-site-parts.md) — M3: design tokens, live customizer, header & footer builder (found 2026-10-27)
+_None._
 
 ## Drafts
 
+- [site-google-search-console-analytics](drafts/site-google-search-console-analytics.md) — Connect Search Console and GA4 without code, like Google's Site Kit (found 2026-11-12)
 - [core-users-invites-password-reset](drafts/core-users-invites-password-reset.md) — Manage users: invite, roles, profile and password reset (found 2026-10-29)
 - [ops-postgres-and-production-deploy](drafts/ops-postgres-and-production-deploy.md) — Run in production: Postgres, hosting, media storage (found 2026-10-29)
 - [ops-backups-and-restore](drafts/ops-backups-and-restore.md) — Automatic backups and one-click restore (found 2026-10-29)
