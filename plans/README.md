@@ -37,6 +37,7 @@ _None._
 
 ## Drafts
 
+- [core-site-reset-and-setup-wizard](drafts/core-site-reset-and-setup-wizard.md) — Remove the current website and start another; create or remove the database from the app (found 2026-11-19)
 - [site-google-search-console-analytics](drafts/site-google-search-console-analytics.md) — Connect Search Console and GA4 without code, like Google's Site Kit (found 2026-11-12)
 - [core-users-invites-password-reset](drafts/core-users-invites-password-reset.md) — Manage users: invite, roles, profile and password reset (found 2026-10-29)
 - [ops-postgres-and-production-deploy](drafts/ops-postgres-and-production-deploy.md) — Run in production: Postgres, hosting, media storage (found 2026-10-29)
