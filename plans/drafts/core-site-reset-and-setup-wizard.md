@@ -13,7 +13,12 @@ Wanted:
 - **Create / remove the database** from the app, similar to WordPress's install and reset: set up an empty database with the tables, create the first admin, and wipe or recreate it.
 - Must work on a Hostinger server.
 
-Open questions for /plan-write:
+User's answers, 2026-11-19:
+- Removing a site is a **full wipe**: everything including users, then a first-time setup screen to create a new admin.
+- **Save before removing**: export the site (content, design, images) as a site package kept in the admin and downloadable, re-installable in one click; and an **import** option for packages.
+- Hosting: Hostinger managed Node.js hosting; database choice researched in `ops-postgres-and-production-deploy` (MySQL proposed).
+
+Open questions for /plan-write (some answered above):
 - What "remove the website" deletes: only design and pages (theme, header/footer, menus, pages, page media), or also posts, authors and all uploads? Do admin users stay?
 - Should the site be saved first (download a template/backup) and be re-importable later, e.g. keep several sites as templates and switch between them?
 - Is "remove db" a full wipe (back to the setup screen) or a reset to an empty site? Who may do it (Admin only), and with what confirmation?
