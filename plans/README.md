@@ -33,14 +33,13 @@ Each list line has the form `- [<slug>](<folder>/<slug>.md) — <what it is> (fo
 
 ## Next
 
-_None._
+- [ops-mysql-and-hostinger-deploy](next/ops-mysql-and-hostinger-deploy.md) — Run on MySQL and publish on Hostinger managed Node.js hosting (found 2026-10-29)
 
 ## Drafts
 
 - [core-site-reset-and-setup-wizard](drafts/core-site-reset-and-setup-wizard.md) — Remove the current website and start another; create or remove the database from the app (found 2026-11-19)
 - [site-google-search-console-analytics](drafts/site-google-search-console-analytics.md) — Connect Search Console and GA4 without code, like Google's Site Kit (found 2026-11-12)
 - [core-users-invites-password-reset](drafts/core-users-invites-password-reset.md) — Manage users: invite, roles, profile and password reset (found 2026-10-29)
-- [ops-postgres-and-production-deploy](drafts/ops-postgres-and-production-deploy.md) — Run in production: Postgres, hosting, media storage (found 2026-10-29)
 - [ops-backups-and-restore](drafts/ops-backups-and-restore.md) — Automatic backups and one-click restore (found 2026-10-29)
 - [core-two-factor-and-oauth](drafts/core-two-factor-and-oauth.md) — Two-factor login and sign in with Google or GitHub (found 2026-10-29)
 - [core-activity-audit-log](drafts/core-activity-audit-log.md) — Activity log of who changed what (found 2026-10-29)

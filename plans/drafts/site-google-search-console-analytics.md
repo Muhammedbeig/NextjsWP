@@ -2,7 +2,7 @@
 
 - Found: 2026-11-12, the user asked for it while M3 was being verified
 - Depends on: `theme-tokens-and-site-parts` (the site `<head>` and settings pages it adds)
-- Related: `engage-privacy-friendly-analytics`, `site-polish-media-seo-search`, `ops-postgres-and-production-deploy`
+- Related: `engage-privacy-friendly-analytics`, `site-polish-media-seo-search`, `ops-mysql-and-hostinger-deploy`
 
 ## Problem
 
@@ -12,7 +12,7 @@ Wanted (user's words): "add options just like we could be able to connect gsc an
 
 - Repo at commit 69cb82f plus the M3 work. The public site's `<head>` is built in `src/app/(site)/layout.tsx`; settings live in `Setting` rows read by `src/lib/settings.ts`; `/admin/settings` exists (admin only).
 - Site Kit's one-click flow uses Google's own proxy service, which another CMS can't use. Our equivalent needs a Google Cloud OAuth client (client ID + secret) created once by the site owner; that step is the user's (a Google account and console), not the agent's.
-- Search Console verification needs the site reachable at its public URL, so the connected flow can only be finished after deployment (`ops-postgres-and-production-deploy`). Locally it can be built and unit-tested; the paste-the-ID mode works anywhere.
+- Search Console verification needs the site reachable at its public URL, so the connected flow can only be finished after deployment (`ops-mysql-and-hostinger-deploy`). Locally it can be built and unit-tested; the paste-the-ID mode works anywhere.
 - GA4 sets cookies; EU visitors need consent (Google Consent Mode v2). A consent banner option belongs here.
 - Content Security Policy (M7) must allow `www.googletagmanager.com` and `*.google-analytics.com` when GA4 is on.
 

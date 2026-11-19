@@ -2,7 +2,7 @@
 
 - Found: 2026-11-19, the user asked for it while the Starbucks Menu USA homepage was being finished
 - Depends on: Not known yet.
-- Related: `ops-postgres-and-production-deploy`, `ops-backups-and-restore`, `templates-json-v2-import-export`, `templates-starbucks-homepage-import`, `core-plugins-and-multisite`
+- Related: `ops-mysql-and-hostinger-deploy`, `ops-backups-and-restore`, `templates-json-v2-import-export`, `templates-starbucks-homepage-import`, `core-plugins-and-multisite`
 
 ## Problem
 
@@ -16,7 +16,7 @@ Wanted:
 User's answers, 2026-11-19:
 - Removing a site is a **full wipe**: everything including users, then a first-time setup screen to create a new admin.
 - **Save before removing**: export the site (content, design, images) as a site package kept in the admin and downloadable, re-installable in one click; and an **import** option for packages.
-- Hosting: Hostinger managed Node.js hosting; database choice researched in `ops-postgres-and-production-deploy` (MySQL proposed).
+- Hosting: Hostinger managed Node.js hosting; database decided in `ops-mysql-and-hostinger-deploy` (MySQL).
 
 Open questions for /plan-write (some answered above):
 - What "remove the website" deletes: only design and pages (theme, header/footer, menus, pages, page media), or also posts, authors and all uploads? Do admin users stay?

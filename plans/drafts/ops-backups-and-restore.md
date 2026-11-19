@@ -2,7 +2,7 @@
 
 - Found: 2026-10-29, the user asked to add every feature they may need later
 - Depends on: Not known yet.
-- Related: `ops-postgres-and-production-deploy`
+- Related: `ops-mysql-and-hostinger-deploy`
 
 ## Problem
 
@@ -11,7 +11,7 @@ Wanted: never lose a site. Scheduled backups of the database and media (daily, k
 ## Context
 
 - Repo at `0dcf5c7` plus the M1 foundation (Next.js 16, Prisma 7 + SQLite, own session login, admin shell).
-- Depends on the hosting choice in `ops-postgres-and-production-deploy`.
+- Depends on the hosting choice in `ops-mysql-and-hostinger-deploy`.
 
 ## Cause
 
