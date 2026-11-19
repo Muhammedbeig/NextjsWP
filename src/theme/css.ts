@@ -54,6 +54,27 @@ const ROLE_SELECTORS: Partial<Record<TypeRole, string[]>> = {
   body: [".rich-text"],
 };
 
+// Product-card photo frame: .card-media (frame), .card-media-img (photo), .card-media-blur (blurred fill copy).
+function cardImageCss(theme: Theme, colors: Record<string, string>): string[] {
+  const img = theme.images.card;
+  const auto = img.aspect === "auto";
+  const background = img.background
+    ? colorCss(img.background, colors, "card")
+    : colors["surface-container"]
+      ? "var(--c-surface-container)"
+      : "var(--role-card)";
+  const radius = img.radius && theme.radius[img.radius] ? `var(--radius-${img.radius})` : "0";
+  const zoom = img.zoom === 100 ? "none" : `scale(${img.zoom / 100})`;
+  const blur = !auto && img.fit === "contain" && img.fill === "blur";
+  return [
+    `.card-media { position: relative; overflow: hidden; isolation: isolate; aspect-ratio: ${auto ? "auto" : img.aspect.replace("/", " / ")}; background: ${background}; padding: ${img.padding}px; border-radius: ${radius}; }`,
+    `.card-media-img { position: relative; display: block; width: 100%; height: ${auto ? "auto" : "100%"}; object-fit: ${img.fit}; object-position: ${img.position}; transform: ${zoom}; }`,
+    blur
+      ? `.card-media-blur { display: block; position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; filter: blur(24px) saturate(1.2); transform: scale(1.25); opacity: 0.85; }`
+      : `.card-media-blur { display: none; }`,
+  ];
+}
+
 export function themeCss(theme: Theme): string {
   const colors = theme.mode === "dark" && theme.colorsDark ? { ...theme.colors, ...theme.colorsDark } : theme.colors;
   const roleVars = COLOR_ROLES.flatMap((role) => {
@@ -86,7 +107,7 @@ export function themeCss(theme: Theme): string {
     base.push(`@media (prefers-color-scheme: dark) { :root { ${colorVars(theme.colorsDark).join("; ")}; } }`);
   }
 
-  const components: string[] = [];
+  const components: string[] = [...cardImageCss(theme, colors)];
   const mobile: string[] = [];
   for (const [name, style] of Object.entries(styles)) {
     components.push(`.ts-${name} { ${styleDecls(style, "body")}; }`);

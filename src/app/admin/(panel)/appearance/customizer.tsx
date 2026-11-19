@@ -11,11 +11,13 @@ import { themeSchema, type Theme } from "@/theme/schema";
 import { saveSiteAction, saveThemeAction } from "./actions";
 import { PaletteSection, QuickColorsSection } from "./colors-section";
 import { IdentitySection } from "./identity-section";
+import { ImagesSection } from "./images-section";
 import { LayoutSection } from "./layout-section";
 import { TypographySection } from "./type-section";
 
 const PAGES = [
   { label: "Home", path: "/" },
+  { label: "Home – product cards", path: "/#most-searched" },
   { label: "Blog", path: "/blog" },
   { label: "Authors", path: "/authors" },
 ];
@@ -104,6 +106,7 @@ export function Customizer({ initialTheme, initialSite }: { initialTheme: Theme;
           <PaletteSection theme={theme} setTheme={setTheme} />
           <TypographySection theme={theme} setTheme={setTheme} />
           <LayoutSection theme={theme} setTheme={setTheme} />
+          <ImagesSection theme={theme} setTheme={setTheme} />
           <IdentitySection site={site} setSite={setSite} />
           <div className="p-4">
             <Link href="/admin/appearance/header-footer" className={`${ui.button} w-full`}>

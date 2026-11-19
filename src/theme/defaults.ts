@@ -39,4 +39,5 @@ export const DEFAULT_THEME: Theme = {
   },
   container: { maxWidth: 1200 },
   buttons: { style: "solid", radius: "full" },
+  images: { card: { aspect: "1/1", fit: "contain", position: "center", fill: "color", padding: 0, radius: "lg", zoom: 100 } },
 };

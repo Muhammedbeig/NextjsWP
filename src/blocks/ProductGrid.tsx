@@ -28,12 +28,17 @@ export function ProductCard({ item, group, counted }: { item: Product; group?: s
       className="flex flex-col justify-between rounded-2xl bg-surface-lowest p-4 shadow-md transition hover:shadow-xl"
     >
       <div>
-        <div className="relative mb-4 aspect-[4/3] w-full overflow-hidden rounded-xl bg-surface-mid">
+        {/* Frame shape, fit, fill, padding, corners and zoom come from the theme (Appearance → Images), for every card at once. */}
+        <div className="card-media mb-4 w-full">
           {item.image && (
-            // eslint-disable-next-line @next/next/no-img-element -- uploaded product photo, kept whole (object-contain)
-            <img src={item.image.src} alt={item.image.alt} loading="lazy" decoding="async" className="h-full w-full object-contain p-2" />
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element -- blurred fill copy, shown only when the theme asks for it */}
+              <img src={item.image.src} alt="" aria-hidden loading="lazy" decoding="async" className="card-media-blur" />
+              {/* eslint-disable-next-line @next/next/no-img-element -- uploaded product photo */}
+              <img src={item.image.src} alt={item.image.alt} loading="lazy" decoding="async" className="card-media-img" />
+            </>
           )}
-          <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+          <div className="absolute left-3 top-3 z-10 flex flex-wrap gap-1.5">
             {item.calories !== undefined && <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${BADGE.neutral}`}>{item.calories} Cal</span>}
             {item.badges.map((b) => (
               <span key={b.text} className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${BADGE[b.tone]}`}>

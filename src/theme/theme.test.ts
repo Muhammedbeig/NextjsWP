@@ -39,6 +39,19 @@ describe("schemas reject CSS injection", () => {
     expect(theme({ container: { maxWidth: "100%" } })).toBe(false);
   });
 
+  it("rejects unsafe card image values", () => {
+    const card = (c: object) => theme({ images: { card: c } });
+    expect(card({ aspect: "1/1;}body{display:none" })).toBe(false);
+    expect(card({ fit: "fill" })).toBe(false);
+    expect(card({ position: "50% 50%;}" })).toBe(false);
+    expect(card({ background: "red;}x{" })).toBe(false);
+    expect(card({ radius: "lg;}" })).toBe(false);
+    expect(card({ padding: 500 })).toBe(false);
+    expect(card({ zoom: 1000 })).toBe(false);
+    expect(card({ extra: 1 })).toBe(false);
+    expect(card({ aspect: "auto", background: "primary/20", radius: "lg" })).toBe(true);
+  });
+
   it("rejects unsafe header values and links", () => {
     const site = (header: object) => siteSchema.safeParse({ ...reference.site, header: { ...reference.site.header, ...header } }).success;
     expect(site({ background: "red;}" })).toBe(false);
@@ -64,6 +77,22 @@ describe("themeCss", () => {
     expect(css).toContain(".ts-display-lg { font-family: var(--font-body); font-size: 48px; line-height: 56px; font-weight: 800; letter-spacing: -0.02em; }");
     expect(css).toContain(".t-h2, .rich-text h2 {");
     expect(css).toMatch(/@media \(max-width: 767\.98px\) \{ .*\.ts-display-lg \{ font-size: 32px; line-height: 40px; letter-spacing: -0\.015em; \}/);
+  });
+
+  it("frames card images from one setting (defaults: whole photo, square)", () => {
+    expect(css).toContain("aspect-ratio: 1 / 1; background: var(--c-surface-container); padding: 0px; border-radius: 0;");
+    expect(css).toContain("object-fit: contain; object-position: center; transform: none;");
+    expect(css).toContain(".card-media-blur { display: none; }");
+
+    const custom = themeCss(themeSchema.parse({ ...reference.theme, images: { card: { aspect: "4/3", fill: "blur", padding: 8, radius: "lg", zoom: 90, background: "primary/10" } } }));
+    expect(custom).toContain("aspect-ratio: 4 / 3; background: rgb(var(--c-primary-rgb) / 0.1); padding: 8px; border-radius: var(--radius-lg);");
+    expect(custom).toContain("transform: scale(0.9)");
+    expect(custom).toContain(".card-media-blur { display: block;");
+
+    const own = themeCss(themeSchema.parse({ ...reference.theme, images: { card: { aspect: "auto", fill: "blur" } } }));
+    expect(own).toContain("aspect-ratio: auto;");
+    expect(own).toContain("height: auto;");
+    expect(own).toContain(".card-media-blur { display: none; }");
   });
 });
 

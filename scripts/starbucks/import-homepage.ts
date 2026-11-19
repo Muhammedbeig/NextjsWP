@@ -35,8 +35,6 @@ async function main() {
   for (const name of ["Starbucks-Homepage-Article.md", "Starbucks-Homepage-SEO.json"]) {
     if (!existsSync(file(name))) fail(`${name} not found in ${source}`);
   }
-  if (!process.env.DATABASE_URL) fail("DATABASE_URL is not set (see .env.example)");
-
   // Photos: assets/homepage/<name>.jpg → /uploads/starbucks/<name>.jpg (whole subject kept; only resized).
   const urlFor = (src: string) => `/uploads/${IMAGE_DIR}/${path.basename(src).toLowerCase()}`;
   const result = buildHomepage(readFileSync(file("Starbucks-Homepage-Article.md"), "utf8"), JSON.parse(readFileSync(file("Starbucks-Homepage-SEO.json"), "utf8")), urlFor);
@@ -47,8 +45,15 @@ async function main() {
   if (!seo.success) issues("page SEO", seo.error);
   const site = siteSchema.safeParse(result.site);
   if (!site.success) issues("site settings", site.error);
+  if (!process.env.DATABASE_URL) fail("DATABASE_URL is not set (see .env.example)");
+  const db = new PrismaClient({ adapter: new PrismaBetterSqlite3({ url: process.env.DATABASE_URL }) });
+
+  // The reference theme, keeping image settings already chosen in Appearance → Images.
   const reference = JSON.parse(readFileSync(path.resolve("spec/examples/menu-price-guide.template.json"), "utf8"));
-  const theme = themeSchema.safeParse(reference.theme);
+  const current = themeSchema.safeParse((await db.setting.findUnique({ where: { key: "theme" } }))?.value);
+  const card = current.success ? current.data.images.card : undefined;
+  const imageSettings = card && (card.radius || card.aspect !== "1/1" || card.fit !== "contain") ? { card } : { card: { aspect: "1/1", fit: "contain", radius: "lg" } };
+  const theme = themeSchema.safeParse({ ...reference.theme, images: imageSettings });
   if (!theme.success) issues("theme", theme.error);
   for (const [id, menu] of Object.entries(result.menus)) {
     const items = menuItemsSchema.safeParse(menu.items);
@@ -64,7 +69,6 @@ async function main() {
     await writeFile(path.join(UPLOADS, IMAGE_DIR, path.basename(urlFor(src))), out);
   }
 
-  const db = new PrismaClient({ adapter: new PrismaBetterSqlite3({ url: process.env.DATABASE_URL }) });
   const json = (v: unknown) => v as Prisma.InputJsonValue;
   try {
     const setting = (key: string, value: unknown) => db.setting.upsert({ where: { key }, update: { value: json(value) }, create: { key, value: json(value) } });

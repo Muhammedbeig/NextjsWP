@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { FONT_FAMILY, HEX, hexColor, length, LETTER_SPACING, RGBA, scaleKey, tokenName } from "./values";
+import { colorValue, FONT_FAMILY, HEX, hexColor, length, LETTER_SPACING, RGBA, scaleKey, tokenName } from "./values";
 
 // Theme JSON, Setting["theme"] (SPEC.md §7.1).
 
@@ -36,7 +36,22 @@ export const shadowLayerSchema = z.strictObject({
 });
 export type ShadowLayer = z.infer<typeof shadowLayerSchema>;
 
-const tokenRecord = <T extends z.ZodType>(value: T, max = 200) =>
+// How every product-card photo sits in its frame (one setting for the whole site).
+export const IMAGE_ASPECTS = ["auto", "1/1", "4/3", "3/4", "3/2", "2/3", "16/9"] as const;
+export const IMAGE_POSITIONS = ["center", "top", "bottom", "left", "right"] as const;
+export const cardImageSchema = z.strictObject({
+  aspect: z.enum(IMAGE_ASPECTS).default("1/1"), // "auto" = the photo's own shape
+  fit: z.enum(["contain", "cover"]).default("contain"), // contain = whole photo, never cropped
+  position: z.enum(IMAGE_POSITIONS).default("center"),
+  fill: z.enum(["color", "blur"]).default("color"), // what shows in empty space around a contained photo
+  background: colorValue.optional(), // default: surface-container, else the card color
+  padding: z.number().int().min(0).max(48).default(0),
+  radius: scaleKey.optional(), // a theme radius; none = square corners
+  zoom: z.number().int().min(50).max(150).default(100),
+});
+export type CardImage = z.infer<typeof cardImageSchema>;
+
+const tokenRecord =<T extends z.ZodType>(value: T, max = 200) =>
   z.record(tokenName, value).refine((r) => Object.keys(r).length <= max, `At most ${max} entries`);
 const scaleRecord = <T extends z.ZodType>(value: T, max: number) =>
   z.record(scaleKey, value).refine((r) => Object.keys(r).length <= max, `At most ${max} entries`);
@@ -62,6 +77,7 @@ export const themeSchema = z.strictObject({
   buttons: z
     .strictObject({ style: z.enum(["solid", "outline", "soft"]), radius: scaleKey })
     .default({ style: "solid", radius: "full" }),
+  images: z.strictObject({ card: cardImageSchema.prefault({}) }).prefault({}),
 });
 
 export type Theme = z.infer<typeof themeSchema>;
