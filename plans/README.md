@@ -26,6 +26,10 @@ Each list line has the form `- [<slug>](<folder>/<slug>.md) — <what it is> (fo
 
 ## Open
 
+- [builder-pages-screen-visual-editor](open/builder-pages-screen-visual-editor.md) — Pages screen and click-to-edit visual page editor with live canvas (found 2026-11-19)
+- [site-speed-seo-foundation](open/site-speed-seo-foundation.md) — Fast cached pages, responsive images, sitemap, robots, structured data, lightweight build (found 2026-11-19)
+- [core-site-reset-and-setup-wizard](open/core-site-reset-and-setup-wizard.md) — Remove the current website and start another; create or remove the database from the app (found 2026-11-19)
+- [ops-mysql-and-hostinger-deploy](open/ops-mysql-and-hostinger-deploy.md) — Run on MySQL and publish on Hostinger managed Node.js hosting (found 2026-10-29)
 - [templates-starbucks-homepage-import](open/templates-starbucks-homepage-import.md) — Starbucks Menu USA homepage: Stitch design, Elementor content, pages + blocks (found 2026-11-18)
 - [theme-tokens-and-site-parts](open/theme-tokens-and-site-parts.md) — M3: design tokens, live customizer, header & footer builder (found 2026-10-27)
 - [blog-editor-and-authors](open/blog-editor-and-authors.md) — M2: no-code blog editor with authors and author pages (found 2026-10-27)
@@ -33,11 +37,14 @@ Each list line has the form `- [<slug>](<folder>/<slug>.md) — <what it is> (fo
 
 ## Next
 
-- [ops-mysql-and-hostinger-deploy](next/ops-mysql-and-hostinger-deploy.md) — Run on MySQL and publish on Hostinger managed Node.js hosting (found 2026-10-29)
+- [templates-starbucks-all-pages-import](next/templates-starbucks-all-pages-import.md) — Import all 58 other Starbucks pages through the admin and publish them in the browser (found 2026-11-19)
 
 ## Drafts
 
-- [core-site-reset-and-setup-wizard](drafts/core-site-reset-and-setup-wizard.md) — Remove the current website and start another; create or remove the database from the app (found 2026-11-19)
+- [core-settings-mobile-admin-recovery](drafts/core-settings-mobile-admin-recovery.md) — Settings basics, phone-friendly admin, password recovery without email (found 2026-11-19)
+- [engage-cookie-consent-legal-pages](drafts/engage-cookie-consent-legal-pages.md) — Cookie consent banner (Consent Mode v2) and legal page templates (found 2026-11-19)
+- [site-ads-monetization](drafts/site-ads-monetization.md) — AdSense slots, ads.txt and sponsored links without pasting code (found 2026-11-19)
+
 - [site-google-search-console-analytics](drafts/site-google-search-console-analytics.md) — Connect Search Console and GA4 without code, like Google's Site Kit (found 2026-11-12)
 - [core-users-invites-password-reset](drafts/core-users-invites-password-reset.md) — Manage users: invite, roles, profile and password reset (found 2026-10-29)
 - [ops-backups-and-restore](drafts/ops-backups-and-restore.md) — Automatic backups and one-click restore (found 2026-10-29)

@@ -20,7 +20,12 @@ const section = {
   background: z.enum(["default", "tinted"]).default("default"),
 };
 
-const image = z.strictObject({ src: imageSrc, alt: text(300).default("") });
+const image = z.strictObject({
+  src: imageSrc,
+  alt: text(300).default(""),
+  width: z.number().int().min(1).max(10000).optional(), // intrinsic size, so the page doesn't jump while loading
+  height: z.number().int().min(1).max(10000).optional(),
+});
 const tone = z.enum(["primary", "secondary", "tertiary", "neutral"]);
 
 export const productSchema = z.strictObject({
@@ -59,7 +64,7 @@ export const heroBlock = z.strictObject({
   stats: z.array(z.strictObject({ icon: iconValue.optional(), title: text(60), text: text(80) })).max(4).default([]),
   search: z.strictObject({ placeholder: text(200), allLabel: text(40).default("Showing all") }).optional(),
   chips: z.array(z.strictObject({ label: text(40), groups: z.array(key).max(10) })).max(12).default([]),
-  note: z.strictObject({ icon: iconValue.optional(), text: text(300) }).optional(),
+  note: z.strictObject({ icon: iconValue.optional(), text: text(1000) }).optional(),
   legend: z.array(text(40)).max(6).default([]),
   links: z.array(z.strictObject({ label: text(40), href: link })).max(12).default([]),
 });
@@ -157,12 +162,32 @@ export const blockSchema = z.discriminatedUnion("type", [
 export const pageBlocksSchema = z.array(blockSchema).max(200);
 
 export type Block = z.infer<typeof blockSchema>;
+export type BlockInput = z.input<typeof blockSchema>;
 export type BlockOf<T extends Block["type"]> = Extract<Block, { type: T }>;
+
+// Admin-entered JSON-LD: data only (never script), a schema.org object, escaped by jsonLd() when rendered.
+export const customJsonLdSchema = z
+  .looseObject({
+    "@context": z.string().regex(/^https?:\/\/schema\.org\/?$/, 'Set "@context" to "https://schema.org"'),
+    "@type": z.union([z.string().regex(/^[A-Za-z]{1,60}$/), z.array(z.string().regex(/^[A-Za-z]{1,60}$/)).min(1).max(5)]),
+  })
+  .refine((v) => JSON.stringify(v).length <= 20_000, "Keep each structured data block under 20 KB");
+
+// Which structured data the page emits. Everything automatic is on unless switched off here.
+export const structuredDataSchema = z.strictObject({
+  website: z.boolean().default(true), // WebSite + Organization (homepage only)
+  breadcrumbs: z.boolean().default(true),
+  faq: z.boolean().default(true),
+  menu: z.boolean().default(true),
+  custom: z.array(customJsonLdSchema).max(10).default([]),
+});
+export type StructuredDataSettings = z.infer<typeof structuredDataSchema>;
 
 export const pageSeoSchema = z.strictObject({
   title: text(120).optional(),
   description: text(300).optional(),
   ogImage: imageSrc.optional(),
   noindex: z.boolean().optional(),
+  structuredData: structuredDataSchema.optional(),
 });
 export type PageSeo = z.infer<typeof pageSeoSchema>;

@@ -118,12 +118,24 @@ export const footerSchema = z.strictObject({
 });
 export type FooterConfig = z.infer<typeof footerSchema>;
 
+// Who publishes the site, for search engines (Organization / WebSite structured data on the homepage).
+export const ORGANIZATION_TYPES = ["Organization", "LocalBusiness", "Restaurant", "NewsMediaOrganization", "OnlineBusiness"] as const;
+export const organizationSchema = z.strictObject({
+  type: z.enum(ORGANIZATION_TYPES).default("Organization"),
+  name: text(120).optional(), // default: the site title
+  logo: imageSrc.optional(), // default: the header logo image
+  description: text(300).optional(),
+  sameAs: z.array(z.string().trim().max(500).regex(/^https:\/\//, "Use full https:// profile links")).max(20).default([]),
+});
+export type OrganizationConfig = z.infer<typeof organizationSchema>;
+
 export const siteSchema = z.strictObject({
   title: text(120).min(1, "Enter a site title"),
   tagline: text(200).optional(),
   lang: z.string().regex(/^[a-z]{2,3}(?:-[A-Za-z]{2,4})?$/, "Use a language code like en or en-GB").default("en"),
   favicon: imageSrc.optional(),
   homepage: z.string().regex(/^[a-z0-9][a-z0-9/-]{0,199}$/, "Use a page slug").optional(),
+  organization: organizationSchema.optional(),
   header: headerSchema,
   footer: footerSchema,
 });

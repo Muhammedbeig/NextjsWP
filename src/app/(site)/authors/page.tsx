@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { connection } from "next/server";
 import { Avatar } from "@/authors/Avatar";
 import { db } from "@/lib/db";
 
 export const metadata: Metadata = { title: "Authors" };
 
+// Cached; admin saves clear it.
+export const revalidate = 300;
+
 export default async function AuthorsPage() {
-  await connection();
   const authors = await db.author.findMany({
     orderBy: { name: "asc" },
     select: { id: true, slug: true, name: true, avatar: true, jobTitle: true, shortBio: true },

@@ -12,7 +12,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
     group: "Content",
     items: [
       { label: "Posts", href: "/admin/posts", ready: true },
-      { label: "Pages", href: "/admin/pages", ready: false },
+      { label: "Pages", href: "/admin/pages", ready: true, roles: ["ADMIN", "EDITOR"] },
       { label: "Authors", href: "/admin/authors", ready: true },
       { label: "Collections", href: "/admin/collections", ready: false },
       { label: "Media", href: "/admin/media", ready: false },
@@ -34,6 +34,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
       { label: "Redirects", href: "/admin/redirects", ready: false },
       { label: "Users", href: "/admin/users", ready: false, roles: ["ADMIN"] },
       { label: "Settings", href: "/admin/settings", ready: true, roles: ["ADMIN"] },
+      { label: "Site tools", href: "/admin/site", ready: true, roles: ["ADMIN"] },
     ],
   },
 ];

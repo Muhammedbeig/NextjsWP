@@ -1,6 +1,7 @@
 import { renderRichText } from "@/editor/render";
 import { Icon } from "@/site-parts/Icon";
 import type { BlockOf } from "./schema";
+import { editItem, editText, type Edit } from "./edit";
 import { Section } from "./Section";
 
 // Cup silhouettes grow with the size, as in the design.
@@ -14,14 +15,15 @@ function Cup({ step }: { step: number }) {
   );
 }
 
-export function SizeGuide({ block, colors }: { block: BlockOf<"sizeGuide">; colors: Record<string, string> }) {
+export function SizeGuide({ block, colors, edit }: { block: BlockOf<"sizeGuide">; colors: Record<string, string>; edit?: Edit }) {
   const body = block.body ? renderRichText(block.body).html : "";
   return (
-    <Section block={block} colors={colors}>
+    <Section block={block} colors={colors} edit={edit}>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
         {block.sizes.map((s, i) => (
           <div
-            key={s.name}
+            key={i}
+            {...editItem(edit, `sizes.${i}`)}
             className={`relative flex flex-col justify-between overflow-hidden rounded-2xl bg-surface-lowest p-4 transition ${s.featured ? "shadow-md ring-2 ring-primary/20 hover:shadow-lg" : "shadow-sm hover:shadow-md"}`}
           >
             {s.featured && (
@@ -35,20 +37,32 @@ export function SizeGuide({ block, colors }: { block: BlockOf<"sizeGuide">; colo
               <div className="mb-3 flex h-14 items-end justify-center">
                 <Cup step={i} />
               </div>
-              <h3 className="t-h3 text-fg">{s.name}</h3>
-              <p className="text-xs font-semibold text-muted">{s.volume}</p>
-              {s.detail && <p className="mt-1 text-xs text-muted">{s.detail}</p>}
+              <h3 className="t-h3 text-fg" {...editText(edit, `sizes.${i}.name`)}>
+                {s.name}
+              </h3>
+              <p className="text-xs font-semibold text-muted" {...editText(edit, `sizes.${i}.volume`)}>
+                {s.volume}
+              </p>
+              {s.detail && (
+                <p className="mt-1 text-xs text-muted" {...editText(edit, `sizes.${i}.detail`)}>
+                  {s.detail}
+                </p>
+              )}
             </div>
             {s.price && (
               <div className="mt-4 rounded-xl bg-surface-low p-2.5">
-                <span className="block text-[11px] font-bold text-secondary">{s.priceLabel}</span>
-                <span className="t-price tabular text-primary">{s.price}</span>
+                <span className="block text-[11px] font-bold text-secondary" {...editText(edit, `sizes.${i}.priceLabel`)}>
+                  {s.priceLabel}
+                </span>
+                <span className="t-price tabular text-primary" {...editText(edit, `sizes.${i}.price`)}>
+                  {s.price}
+                </span>
               </div>
             )}
           </div>
         ))}
       </div>
-      {body && <div className="rich-text mt-8 max-w-4xl" dangerouslySetInnerHTML={{ __html: body }} />}
+      {body && <div className="rich-text mt-8 max-w-4xl" {...editItem(edit, "body")} dangerouslySetInnerHTML={{ __html: body }} />}
     </Section>
   );
 }

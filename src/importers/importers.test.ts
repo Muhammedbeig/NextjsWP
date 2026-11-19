@@ -1,9 +1,10 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { pageBlocksSchema } from "@/blocks/schema";
 import { siteSchema } from "@/site-parts/schema";
 import { inline, linkOf, splitSections, toDoc, tokenize } from "./markdown";
 import { buildHomepage, parseMenuSection } from "./starbucks/homepage";
+import { convertPage } from "./starbucks/page";
 
 const MENU = `## Starbucks hot coffee menu
 
@@ -93,6 +94,44 @@ describe("blocks", () => {
   });
 });
 
+describe("generic Starbucks page", () => {
+  it("turns cards into a grid, questions into an FAQ and the rest into text", () => {
+    const md = `Starbucks Menu USA
+
+# Coffee Menu
+
+An intro sentence.
+
+Prices are estimates.
+
+${MENU.replace("## Next section\n", "")}
+## Coffee questions
+
+### Is it hot?
+
+Yes.
+
+### Is it iced?
+
+Also yes.
+
+## How to choose
+
+Pick a size.
+
+| A | B |
+| --- | --- |
+| 1 | 2 |
+`;
+    const page = convertPage(md, { canonical_intent_owner: "/starbucks-coffee-menu/", seo_title: "T" }, (s) => `/u/${s}`);
+    expect(page.slug).toBe("starbucks-coffee-menu");
+    expect(page.blocks.map((b) => b.type)).toEqual(["hero", "productGrid", "faq", "richText"]);
+    expect(page.blocks[0]).toMatchObject({ title: "Coffee Menu", intro: "An intro sentence.", note: { text: "Prices are estimates." } });
+    expect(page.cards).toBe(1);
+    expect(pageBlocksSchema.safeParse(page.blocks).success).toBe(true);
+  });
+});
+
 // Runs against the real Elementor export when the project folder is on this machine.
 const SOURCE = "C:/Users/Muham/starbucksmenuusa.com";
 describe.skipIf(!existsSync(`${SOURCE}/Starbucks-Homepage-Article.md`))("Starbucks homepage export", () => {
@@ -110,5 +149,20 @@ describe.skipIf(!existsSync(`${SOURCE}/Starbucks-Homepage-Article.md`))("Starbuc
     expect(json).not.toMatch(/2025/);
     const addOns = result.blocks.find((b) => b.type === "priceCards");
     expect(addOns?.type === "priceCards" && addOns.items.find((i) => i.title === "Plant-Based Milk")?.price).toBe("$0.00");
+  });
+
+  it("converts every other page export into valid blocks with a unique URL", () => {
+    const files = readdirSync(SOURCE).filter((f) => f.endsWith("-Article.md") && f !== "Starbucks-Homepage-Article.md");
+    const slugs = new Set<string>();
+    for (const f of files) {
+      const seoFile = `${SOURCE}/${f.replace("-Article.md", "-SEO.json")}`;
+      const seo = existsSync(seoFile) ? JSON.parse(readFileSync(seoFile, "utf8")) : {};
+      const page = convertPage(readFileSync(`${SOURCE}/${f}`, "utf8"), seo, (s) => `/uploads/starbucks/${s.split("/").at(-1)}`);
+      const parsed = pageBlocksSchema.safeParse(page.blocks);
+      expect(parsed.success, `${f}: ${JSON.stringify(parsed.error?.issues[0])}`).toBe(true);
+      expect(slugs.has(page.slug), `${f} duplicate slug ${page.slug}`).toBe(false);
+      slugs.add(page.slug);
+    }
+    expect(slugs.size).toBe(files.length);
   });
 });

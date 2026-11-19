@@ -1,6 +1,6 @@
 import "dotenv/config";
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
-import { PrismaClient } from "../src/generated/prisma/client";
+import type { PrismaClient } from "../src/generated/prisma/client";
+import { createPrismaClient } from "../src/lib/db-client";
 import { hashPassword } from "../src/lib/auth/password";
 
 function fail(message: string): never {
@@ -19,7 +19,7 @@ async function main() {
   if (!password) fail("SEED_ADMIN_PASSWORD is not set (see .env.example)");
   if (password.length < 12) fail("SEED_ADMIN_PASSWORD must be at least 12 characters");
 
-  const db = new PrismaClient({ adapter: new PrismaBetterSqlite3({ url }) });
+  const db = createPrismaClient(url);
   try {
     const passwordHash = await hashPassword(password);
     const existing = await db.user.findUnique({ where: { email }, select: { id: true } });

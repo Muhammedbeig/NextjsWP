@@ -76,8 +76,12 @@ Needs the user's Hostinger databases (guide steps 1–3) first.
 
 ## Fixed
 
-Not yet.
+2026-11-19, in the commit that carries this report. Not pushed: the repo has no remote. Hostinger steps (Verify 5) wait for the user's deployment.
 
 ## Report
 
-Not started.
+2026-11-19, done locally.
+
+- Local database: the official MariaDB 11.8.2 MSI (winget's catalog URL; the slow connection made winget's own download fail, so it was fetched with resume and checked against winget's SHA-256 `c8385b05…4194a`), installed as the `MariaDB` service, database `nocode_dev`, root password generated and kept only in `.env`. A stale BOM-prefixed `DATABASE_URL` line in `.env` hid the new one; removed.
+- Differences from Change: `.env.example` documents local MariaDB first; `.claude/launch.json` gained a `prod` config (`next start -p 3001`) for cache checks; the prune step and `docs/deploy-hostinger.md` were extended by `site-speed-seo-foundation` and `core-site-reset-and-setup-wizard`.
+- Verify: 1. `init_mysql` created and applied (`DATETIME(3)`, `JSON`, `VARCHAR(255)`, lock `provider = "mysql"`). 2. Seed: admin + demo content + main menu; Starbucks import: 26 blocks, 14 menu sections, 75 cards, 75 photos. 3. Lint, typecheck, 80 tests, build (`No pending migrations to apply`), plans check pass. 4. Browser on MariaDB: homepage with 75 cards, login, pages, packages all work. 5. Hostinger: not yet (user).

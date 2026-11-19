@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { getTheme } from "@/lib/settings";
+import { notFound, permanentRedirect } from "next/navigation";
+import { getSiteConfig, getTheme } from "@/lib/settings";
 import { getPublishedPage } from "@/site-pages/queries";
 import { pageMetadata, PageView } from "@/site-pages/PageView";
 
 type Props = { params: Promise<{ slug: string[] }> };
+
+// Rendered on first visit, then cached; admin saves clear it, and it refreshes at most every 5 minutes.
+export const revalidate = 300;
+
+export function generateStaticParams() {
+  return [];
+}
 
 const slugOf = async (params: Props["params"]) => {
   try {
@@ -23,5 +30,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SitePage({ params }: Props) {
   const page = await getPublishedPage(await slugOf(params));
   if (!page) notFound();
-  return <PageView page={page} colors={(await getTheme()).colors} />;
+  const site = await getSiteConfig();
+  // The homepage's page is canonical at "/"; its own slug is not a second copy.
+  if (site.homepage === page.slug) permanentRedirect("/");
+  return <PageView page={page} colors={(await getTheme()).colors} site={site} isHome={false} />;
 }

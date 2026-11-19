@@ -6,7 +6,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "mysql" // MySQL or MariaDB (Hostinger: the plan's MySQL)
 }
 
 enum Role {
@@ -48,11 +48,11 @@ model Author {
   id          String       @id @default(cuid())
   slug        String       @unique
   name        String
-  avatar      String?
+  avatar      String?      @db.VarChar(1000)
   jobTitle    String?
-  shortBio    String?
+  shortBio    String?      @db.Text
   bio         Json? // TipTap doc, used on the author page
-  expertise   Json? // string[] (SQLite has no arrays)
+  expertise   Json? // string[], stored as JSON
   credentials String?
   location    String?
   socials     Json? // { website, x, linkedin, instagram, youtube, github, email }
@@ -78,11 +78,11 @@ model PostAuthor {
 
 model Post {
   id             String       @id @default(cuid())
-  title          String
+  title          String       @db.VarChar(255)
   slug           String       @unique
-  excerpt        String?
+  excerpt        String?      @db.Text
   content        Json // TipTap document JSON
-  coverImage     String?
+  coverImage     String?      @db.VarChar(1000)
   status         Status       @default(DRAFT)
   publishedAt    DateTime?
   scheduledFor   DateTime?
@@ -116,14 +116,14 @@ model Tag {
 
 model Media {
   id        String   @id @default(cuid())
-  url       String
-  filename  String
+  url       String   @db.VarChar(1000)
+  filename  String   @db.VarChar(255)
   mimeType  String
   width     Int?
   height    Int?
-  alt       String?
+  alt       String?  @db.Text
   size      Int
-  sourceUrl String?
+  sourceUrl String?  @db.VarChar(1000)
   createdAt DateTime @default(now())
 }
 
@@ -134,12 +134,13 @@ model Setting {
 
 model Page {
   id          String    @id @default(cuid())
-  title       String
-  slug        String    @unique // nested paths allowed: "guides/prices"
+  title       String    @db.VarChar(255)
+  slug        String    @unique @db.VarChar(200) // nested paths allowed: "guides/prices"
   blocks      Json // Block[] (src/blocks/schema.ts)
   status      Status    @default(DRAFT)
   publishedAt DateTime?
-  seo         Json? // { title, description, ogImage, noindex }
+  seo         Json? // { title, description, ogImage, noindex, structuredData }
+  draft       Json? // working copy from the visual editor: { title, slug, blocks, seo }; null = no unpublished changes
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 

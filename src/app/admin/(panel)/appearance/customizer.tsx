@@ -112,6 +112,9 @@ export function Customizer({ initialTheme, initialSite }: { initialTheme: Theme;
             <Link href="/admin/appearance/header-footer" className={`${ui.button} w-full`}>
               Header & footer builder →
             </Link>
+            <Link href="/admin/site" className={`${ui.button} mt-2 w-full`}>
+              Switch website (save, install, start over) →
+            </Link>
           </div>
         </div>
       </aside>

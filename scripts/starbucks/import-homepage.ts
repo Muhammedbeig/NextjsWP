@@ -5,11 +5,11 @@ import "dotenv/config";
 import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
 import sharp from "sharp";
 import { blockIcons } from "../../src/blocks/icons";
 import { pageBlocksSchema, pageSeoSchema } from "../../src/blocks/schema";
-import { PrismaClient, type Prisma } from "../../src/generated/prisma/client";
+import type { Prisma } from "../../src/generated/prisma/client";
+import { createPrismaClient } from "../../src/lib/db-client";
 import { buildHomepage } from "../../src/importers/starbucks/homepage";
 import { siteIcons } from "../../src/site-parts/icons";
 import { menuItemsSchema } from "../../src/site-parts/menus";
@@ -39,6 +39,22 @@ async function main() {
   const urlFor = (src: string) => `/uploads/${IMAGE_DIR}/${path.basename(src).toLowerCase()}`;
   const result = buildHomepage(readFileSync(file("Starbucks-Homepage-Article.md"), "utf8"), JSON.parse(readFileSync(file("Starbucks-Homepage-SEO.json"), "utf8")), urlFor);
 
+  // Photos first, so each card knows its image size (no layout shift while loading).
+  await mkdir(path.join(UPLOADS, IMAGE_DIR), { recursive: true });
+  const images = [...new Set(result.imagePaths)];
+  const sizes = new Map<string, { width: number; height: number }>();
+  for (const src of images) {
+    const from = path.resolve(source, src);
+    if (!from.startsWith(path.resolve(source) + path.sep) || !existsSync(from)) fail(`image ${src} not found`);
+    const { data, info } = await sharp(readFileSync(from)).rotate().resize({ width: 900, withoutEnlargement: true }).jpeg({ quality: 82, mozjpeg: true }).toBuffer({ resolveWithObject: true });
+    await writeFile(path.join(UPLOADS, IMAGE_DIR, path.basename(urlFor(src))), data);
+    sizes.set(urlFor(src), { width: info.width, height: info.height });
+  }
+  for (const block of result.blocks) {
+    if (block.type !== "productGrid") continue;
+    for (const item of block.items) if (item.image) Object.assign(item.image, sizes.get(item.image.src));
+  }
+
   const blocks = pageBlocksSchema.safeParse(result.blocks);
   if (!blocks.success) issues("page blocks", blocks.error);
   const seo = pageSeoSchema.safeParse(result.seo);
@@ -46,7 +62,7 @@ async function main() {
   const site = siteSchema.safeParse(result.site);
   if (!site.success) issues("site settings", site.error);
   if (!process.env.DATABASE_URL) fail("DATABASE_URL is not set (see .env.example)");
-  const db = new PrismaClient({ adapter: new PrismaBetterSqlite3({ url: process.env.DATABASE_URL }) });
+  const db = createPrismaClient();
 
   // The reference theme, keeping image settings already chosen in Appearance → Images.
   const reference = JSON.parse(readFileSync(path.resolve("spec/examples/menu-price-guide.template.json"), "utf8"));
@@ -58,15 +74,6 @@ async function main() {
   for (const [id, menu] of Object.entries(result.menus)) {
     const items = menuItemsSchema.safeParse(menu.items);
     if (!items.success) issues(`menu ${id}`, items.error);
-  }
-
-  await mkdir(path.join(UPLOADS, IMAGE_DIR), { recursive: true });
-  const images = [...new Set(result.imagePaths)];
-  for (const src of images) {
-    const from = path.resolve(source, src);
-    if (!from.startsWith(path.resolve(source) + path.sep) || !existsSync(from)) fail(`image ${src} not found`);
-    const out = await sharp(readFileSync(from)).rotate().resize({ width: 900, withoutEnlargement: true }).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
-    await writeFile(path.join(UPLOADS, IMAGE_DIR, path.basename(urlFor(src))), out);
   }
 
   const json = (v: unknown) => v as Prisma.InputJsonValue;
