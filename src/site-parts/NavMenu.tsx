@@ -8,7 +8,7 @@ type Active = { background?: string; color?: string } | undefined;
 const ITEM: Record<Style, string> = {
   links: "rounded-md px-3 py-2 opacity-85 hover:opacity-100 data-[active=true]:opacity-100 data-[active=true]:font-semibold data-[active=true]:text-(--nav-active-color)",
   pills:
-    "rounded-full px-4 py-1.5 whitespace-nowrap hover:bg-current/10 data-[active=true]:bg-(--nav-active-bg) data-[active=true]:text-(--nav-active-color)",
+    "rounded-full border border-current/15 px-4 py-1.5 whitespace-nowrap hover:bg-current/10 data-[active=true]:border-transparent data-[active=true]:bg-(--nav-active-bg) data-[active=true]:text-(--nav-active-color)",
   underline:
     "border-b-2 border-transparent px-1 py-2 opacity-85 hover:opacity-100 data-[active=true]:border-(--nav-active-color) data-[active=true]:text-(--nav-active-color) data-[active=true]:opacity-100",
 };

@@ -10,7 +10,26 @@
   --color-on-accent: var(--role-accentText, #ffffff);
   --color-card: var(--role-card, #ffffff);
   --color-line: var(--role-border, #e2e8f0);
+
+  /* Material-style tokens used by page blocks; fall back to roles when a theme doesn't define them. */
+  --color-primary: var(--c-primary, var(--role-accent, #1d4ed8));
+  --color-primary-container: var(--c-primary-container, var(--c-primary, #1d4ed8));
+  --color-on-primary: var(--c-on-primary, var(--role-accentText, #ffffff));
+  --color-primary-fixed: var(--c-primary-fixed, #dbeafe);
+  --color-secondary: var(--c-secondary, var(--role-mutedText, #475569));
+  --color-secondary-fixed: var(--c-secondary-fixed, #e2e8f0);
+  --color-tertiary: var(--c-tertiary-container, #92400e);
+  --color-tertiary-fixed: var(--c-tertiary-fixed, #fef3c7);
+  --color-on-tertiary-fixed: var(--c-on-tertiary-fixed, #451a03);
+  --color-surface-lowest: var(--c-surface-container-lowest, var(--role-card, #ffffff));
+  --color-surface-low: var(--c-surface-container-low, #f8fafc);
+  --color-surface-mid: var(--c-surface-container, #f1f5f9);
+  --color-surface-high: var(--c-surface-container-high, #e2e8f0);
+  --color-danger: var(--c-error, #b91c1c);
+  --color-outline: var(--c-outline, #94a3b8);
 }
+
+.tabular { font-variant-numeric: tabular-nums; }
 
 body {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

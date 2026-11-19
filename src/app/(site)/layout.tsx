@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getMenus, getSiteConfig, getTheme } from "@/lib/settings";
+import { getMenus, getPageIcons, getSiteConfig, getTheme } from "@/lib/settings";
 import { siteIcons } from "@/site-parts/icons";
 import { SiteFooter } from "@/site-parts/SiteFooter";
 import { SiteHeader } from "@/site-parts/SiteHeader";
@@ -17,10 +17,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // Theme, header and footer come from Setting["theme"], Setting["site"] and the menus (SPEC.md §7).
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [theme, site, menus] = await Promise.all([getTheme(), getSiteConfig(), getMenus()]);
+  const [theme, site, menus, pageIcons] = await Promise.all([getTheme(), getSiteConfig(), getMenus(), getPageIcons()]);
   return (
     <>
-      <ThemeStyle theme={theme} icons={siteIcons(site)} />
+      <ThemeStyle theme={theme} icons={[...siteIcons(site), ...pageIcons]} />
       <div lang={site.lang} className="site flex min-h-screen flex-col">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-card focus:px-3 focus:py-2">
           Skip to content

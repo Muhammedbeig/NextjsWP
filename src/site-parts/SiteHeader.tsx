@@ -2,6 +2,7 @@ import Link from "next/link";
 import { colorCss } from "@/theme/css";
 import { visibilityClass } from "@/theme/values";
 import { AnnouncementDismiss } from "./AnnouncementDismiss";
+import { MobileNav } from "./MobileNav";
 import { Icon } from "./Icon";
 import type { MenuItem, Menus } from "./menus";
 import { MenuList, NavMenu, navStyleVars } from "./NavMenu";
@@ -70,7 +71,7 @@ function SearchBox({ search, compact, inDrawer }: { search: NonNullable<HeaderCo
   const id = inDrawer ? "site-search-drawer" : "site-search";
   const visibility = inDrawer ? "" : visibilityClass(search.visibility ?? { hideBelow: "md" });
   return (
-    <form action="/search" method="get" role="search" className={`relative ${compact ? "w-56" : "w-full max-w-xl"} ${visibility}`}>
+    <form action={search.action ?? "/search"} method="get" role="search" className={`relative ${compact ? "w-56" : "w-full max-w-xl"} ${visibility}`}>
       <label className="sr-only" htmlFor={id}>
         Search
       </label>
@@ -122,7 +123,7 @@ export function SiteHeader({ header, siteTitle, menus, colors }: Props) {
   const sticky = header.position !== "static";
 
   const navMenu = header.nav && nav.length > 0 && (
-    <NavMenu items={nav} style={header.nav.style} active={header.nav.active} colors={colors} label="Main" className="hidden md:block" />
+    <NavMenu items={nav} style={header.nav.style} active={header.nav.active} colors={colors} label="Main" className="hidden lg:block" />
   );
   const actions = header.actions.length > 0 && (
     <div className="flex shrink-0 items-center gap-2">
@@ -134,8 +135,9 @@ export function SiteHeader({ header, siteTitle, menus, colors }: Props) {
   const drawerItems = [...nav, ...subnav];
   const hasDrawer = drawerItems.length > 0 || !!search;
 
+  // The announcement scrolls away; only the main bar and sub-nav stay pinned (less screen used on phones).
   return (
-    <header className={`${sticky ? "sticky top-0" : "relative"} z-40`}>
+    <>
       {announcement && (
         <div
           data-announcement
@@ -154,7 +156,10 @@ export function SiteHeader({ header, siteTitle, menus, colors }: Props) {
         </div>
       )}
 
+      <header className={`${sticky ? "sticky top-0" : "relative"} z-40`}>
+      {/* Above the sub-nav row, so the mobile menu panel covers it (glass creates its own stacking layer). */}
       <div
+        className="relative z-20"
         style={{
           background: colorCss(header.background, colors, "header"),
           color: colorCss(header.color, colors, "headerText"),
@@ -165,17 +170,14 @@ export function SiteHeader({ header, siteTitle, menus, colors }: Props) {
       >
         <div className={`${CONTAINER} flex items-center gap-4`} style={{ minHeight: header.height }}>
           {hasDrawer && (
-            <details className="group/drawer md:hidden">
-              <summary aria-label="Menu" className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-md hover:bg-current/10 [&::-webkit-details-marker]:hidden">
-                <svg aria-hidden viewBox="0 0 24 24" className="h-6 w-6">
-                  <path fill="currentColor" d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z" />
-                </svg>
-              </summary>
-              <div className="absolute inset-x-0 top-full z-50 max-h-[70vh] space-y-3 overflow-y-auto border-t border-line bg-card p-4 text-fg shadow-lg">
-                {search && <SearchBox search={search} inDrawer />}
-                <MenuList items={drawerItems} className="space-y-1" linkClass="block rounded-md px-3 py-2 font-medium hover:bg-fg/5 data-[active=true]:text-accent" />
-              </div>
-            </details>
+            <MobileNav>
+              {search && <SearchBox search={search} inDrawer />}
+              <MenuList
+                items={drawerItems}
+                className="grid grid-cols-1 gap-1 sm:grid-cols-2"
+                linkClass="block rounded-lg px-3 py-3 font-medium hover:bg-fg/5 data-[active=true]:text-accent"
+              />
+            </MobileNav>
           )}
 
           {header.layout === "logo-center" ? (
@@ -204,12 +206,12 @@ export function SiteHeader({ header, siteTitle, menus, colors }: Props) {
         </div>
 
         {header.layout === "logo-search-actions" && navMenu && (
-          <div className={`${CONTAINER} hidden pb-2 md:block`}>{navMenu}</div>
+          <div className={`${CONTAINER} hidden pb-2 lg:block`}>{navMenu}</div>
         )}
       </div>
 
       {header.subnav && subnav.length > 0 && (
-        <div style={{ background: colorCss(header.subnav.background, colors, "card"), ...navStyleVars(header.subnav.active, colors) }} className="border-t border-line">
+        <div style={{ background: colorCss(header.subnav.background, colors, "card"), ...navStyleVars(header.subnav.active, colors) }} className="relative z-10 border-t border-line">
           <div className={CONTAINER}>
             <NavMenu
               items={header.subnav.scroll === "horizontal" ? flattenMenu(subnav) : subnav}
@@ -222,6 +224,7 @@ export function SiteHeader({ header, siteTitle, menus, colors }: Props) {
           </div>
         </div>
       )}
-    </header>
+      </header>
+    </>
   );
 }

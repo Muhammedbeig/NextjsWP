@@ -30,7 +30,10 @@ src/editor/          TipTap: extensions.ts (the one schema), nodes/, render.ts (
 src/posts/           status/visibility, permissions (pure), schema (zod), queries, PostView, PostList
 src/authors/         byline rules + settings, profile fields, JSON-LD, Byline/AuthorBox components
 src/theme/           theme schema + typed values, defaults, palette generator/contrast, presets, fonts, toCss (pure)
-src/site-parts/      site/header/footer/menu schemas, SiteHeader/SiteFooter (shared by site and builder), ThemeStyle
+src/site-parts/      site/header/footer/menu schemas, SiteHeader/SiteFooter (shared by site and builder), MobileNav, ThemeStyle
+src/blocks/          page block schemas (zod, typed values only) + server renderers + small client islands (filter, sort)
+src/site-pages/      published page queries and PageView; `/` shows Setting["site"].homepage, `/[...slug]` other pages
+src/importers/       Markdown export reader + site importers (starbucks/); run by scripts/starbucks/import-homepage.ts
 src/lib/             db, auth/, slug, url, sanitize, storage, images, settings, rss, json-ld, dates
 src/components/ui/   shared admin styles and inputs
 ```
@@ -46,6 +49,7 @@ SPEC.md §17 is the target layout as later milestones land.
 | `npm run db:seed` | Create or update the admin from `SEED_ADMIN_*` in `.env` |
 | `npm test` / `npm run lint` / `npm run typecheck` / `npm run build` | Checks |
 | `node plans/check.mjs` | Check the plans folder |
+| `npm run import:starbucks -- "<folder>"` | Import the Starbucks Menu USA homepage from its Elementor exports (re-runnable) |
 
 First run: copy `.env.example` to `.env`, fill it in, then `npm install`, `npm run db:migrate`, `npm run db:seed`.
 
@@ -62,6 +66,8 @@ First run: copy `.env.example` to `.env`, fill it in, then `npm install`, `npm r
 - **Windows file names are case-insensitive**: don't create `Foo.tsx` next to `foo.ts`.
 - **Theme and site values are typed** (`src/theme/values.ts`): add a new style value only with a strict pattern and a test that rejects CSS injection. Public components use role utilities or `t-<role>` type classes, never fixed colors. Generated theme CSS lives in `@layer base/components`, so keep site CSS in layers too or it overrides the theme.
 - **After `prisma migrate`, restart the dev server**: the cached Prisma client lacks new models until then.
+- **Never rewrite source files with PowerShell `Get-Content`/`Set-Content`**: Windows PowerShell 5.1 reads them in the ANSI code page and turns `…`/`§` into `â€¦`/`Â§`. Use the Edit/Write tools or Node.
+- **Responsive**: the header switches to the mobile menu (`MobileNav`) below `lg` (1024 px); check new public UI at 375, 768 and 1280 px with no sideways page scroll.
 - Match the surrounding code; small files; server code imports `server-only`.
 
 ## Before committing

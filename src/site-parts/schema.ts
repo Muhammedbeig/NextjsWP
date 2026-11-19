@@ -2,7 +2,7 @@ import { z } from "zod";
 import { isSafeUrl } from "@/lib/url";
 import { colorValue, iconValue, scaleKey, tokenName, visibility } from "@/theme/values";
 
-// Setting["site"]: identity, header and footer (SPEC.md Â§7.5).
+// Setting["site"]: identity, header and footer (SPEC.md §7.5).
 
 const text = (max: number) => z.string().trim().max(max);
 const link = z
@@ -74,8 +74,9 @@ export const headerSchema = z.strictObject({
   search: z
     .strictObject({
       enabled: z.boolean().optional(),
-      placeholder: text(120).default("Searchâ€¦"),
+      placeholder: text(120).default("Search…"),
       badge: text(30).optional(),
+      action: link.optional(),
       visibility: visibility.optional(),
     })
     .optional(),
@@ -122,6 +123,7 @@ export const siteSchema = z.strictObject({
   tagline: text(200).optional(),
   lang: z.string().regex(/^[a-z]{2,3}(?:-[A-Za-z]{2,4})?$/, "Use a language code like en or en-GB").default("en"),
   favicon: imageSrc.optional(),
+  homepage: z.string().regex(/^[a-z0-9][a-z0-9/-]{0,199}$/, "Use a page slug").optional(),
   header: headerSchema,
   footer: footerSchema,
 });

@@ -26,6 +26,7 @@ Each list line has the form `- [<slug>](<folder>/<slug>.md) — <what it is> (fo
 
 ## Open
 
+- [templates-starbucks-homepage-import](open/templates-starbucks-homepage-import.md) — Starbucks Menu USA homepage: Stitch design, Elementor content, pages + blocks (found 2026-11-18)
 - [theme-tokens-and-site-parts](open/theme-tokens-and-site-parts.md) — M3: design tokens, live customizer, header & footer builder (found 2026-10-27)
 - [blog-editor-and-authors](open/blog-editor-and-authors.md) — M2: no-code blog editor with authors and author pages (found 2026-10-27)
 - [core-foundation-auth-admin-shell](open/core-foundation-auth-admin-shell.md) — M1: Next.js app, database, login, empty admin (found 2026-10-27)

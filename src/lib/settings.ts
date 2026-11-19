@@ -45,6 +45,12 @@ export async function saveSiteConfig(site: SiteConfig): Promise<void> {
   await writeSetting("site", site);
 }
 
+// Icons used by published pages, kept by whoever publishes pages, so the icon font can be subset site-wide.
+export const getPageIcons = cache(async (): Promise<string[]> => {
+  const value = await readSetting("icons");
+  return Array.isArray(value) ? value.filter((v): v is string => typeof v === "string" && /^[a-z0-9_]{1,40}$/.test(v)) : [];
+});
+
 export const getMenus = cache(async (): Promise<Menus> => {
   const rows = await db.menu.findMany({ select: { id: true, items: true } });
   return Object.fromEntries(rows.map((m) => [m.id, parseMenuItems(m.items)]));

@@ -132,6 +132,20 @@ model Setting {
   value Json
 }
 
+model Page {
+  id          String    @id @default(cuid())
+  title       String
+  slug        String    @unique // nested paths allowed: "guides/prices"
+  blocks      Json // Block[] (src/blocks/schema.ts)
+  status      Status    @default(DRAFT)
+  publishedAt DateTime?
+  seo         Json? // { title, description, ogImage, noindex }
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([status, publishedAt])
+}
+
 model Menu {
   id        String   @id // e.g. "main", "category-nav", "footer-legal"
   name      String
