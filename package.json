@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "prisma migrate deploy && next build && node scripts/ops/post-build.mjs",
+    "build": "prisma migrate deploy && next build --webpack && node scripts/ops/post-build.mjs",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
