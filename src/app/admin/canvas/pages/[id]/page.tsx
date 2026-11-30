@@ -22,7 +22,9 @@ export default async function CanvasPage({ params }: { params: Promise<{ id: str
 
   return (
     <SiteChrome extraIcons={blockIcons(draft.blocks)}>
-      <main>
+      {/* Keyed by the last save: text edited in place (contentEditable) is invisible to React, so after every save
+          (undo, redo, sidebar edits) the blocks are rebuilt from the saved draft instead of reconciled. */}
+      <main key={page.updatedAt.getTime()}>
         {draft.blocks.length === 0 ? (
           <div className="mx-auto max-w-xl px-4 py-24 text-center text-muted">
             <p className="t-h3 text-fg">This page is empty</p>

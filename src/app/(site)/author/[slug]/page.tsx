@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cache } from "react";
@@ -73,11 +74,38 @@ export default async function AuthorPage({ params, searchParams }: Props) {
         author.shortBio && <p className="mt-8 text-lg text-fg">{author.shortBio}</p>
       )}
 
-      <section className="mt-12">
-        <h2 className="t-h2">Posts by {author.name}</h2>
-        <PostList posts={written.posts} empty="No posts yet." />
-        <Pagination page={written.page} pages={written.pages} base={`/author/${author.slug}`} />
-      </section>
+      {written.posts.length > 0 ? (
+        <section className="mt-12">
+          <h2 className="t-h2">Posts by {author.name}</h2>
+          <PostList posts={written.posts} empty="No posts yet." />
+          <Pagination page={written.page} pages={written.pages} base={`/author/${author.slug}`} />
+        </section>
+      ) : (
+        <section className="mt-12 rounded-2xl border border-line bg-card p-6">
+          <h2 className="t-h2">Featured US Menu Guides</h2>
+          <p className="mt-2 text-sm text-muted">
+            Explore the core Starbucks US menu, nutrition, and pricing guides maintained under our{" "}
+            <Link href="/editorial-policy" className="text-primary underline underline-offset-2">
+              Editorial Policy
+            </Link>
+            .
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link href="/" className="rounded-full border border-line bg-surface-lowest px-4 py-1.5 text-sm font-medium text-primary hover:bg-surface-low">
+              Full US Menu
+            </Link>
+            <Link href="/starbucks-drinks-menu" className="rounded-full border border-line bg-surface-lowest px-4 py-1.5 text-sm font-medium text-primary hover:bg-surface-low">
+              Drinks Menu
+            </Link>
+            <Link href="/starbucks-food-menu" className="rounded-full border border-line bg-surface-lowest px-4 py-1.5 text-sm font-medium text-primary hover:bg-surface-low">
+              Food Menu
+            </Link>
+            <Link href="/starbucks-sizes" className="rounded-full border border-line bg-surface-lowest px-4 py-1.5 text-sm font-medium text-primary hover:bg-surface-low">
+              Cup Sizes & Prices
+            </Link>
+          </div>
+        </section>
+      )}
 
       {reviewed.posts.length > 0 && page === 1 && (
         <section className="mt-12">

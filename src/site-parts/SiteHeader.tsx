@@ -198,7 +198,7 @@ export function SiteHeader({ header, siteTitle, menus, colors }: Props) {
           ) : (
             <>
               <Logo header={header} siteTitle={siteTitle} colors={colors} />
-              <div className="flex flex-1 items-center">{navMenu}</div>
+              <div className="flex flex-1 items-center pl-4">{navMenu}</div>
               {search && <SearchBox search={search} compact />}
               {actions}
             </>

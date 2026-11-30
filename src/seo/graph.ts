@@ -6,7 +6,13 @@ import type { SiteConfig } from "@/site-parts/schema";
 
 type Node = Record<string, unknown>;
 export type PageForGraph = { title: string; slug: string; blocks: Block[]; seo: PageSeo; updatedAt?: Date };
-export type GraphInput = { page: PageForGraph; site: SiteConfig; isHome: boolean; url: (path: string) => string };
+export type GraphInput = {
+  page: PageForGraph;
+  site: SiteConfig;
+  isHome: boolean;
+  url: (path: string) => string;
+  breadcrumbs?: { label: string; href: string }[];
+};
 
 const ON: StructuredDataSettings = { website: true, breadcrumbs: true, faq: true, menu: true, custom: [] };
 
@@ -48,14 +54,17 @@ function siteNodes(site: SiteConfig, url: GraphInput["url"]): Node[] {
   ];
 }
 
-function breadcrumbs(page: PageForGraph, url: GraphInput["url"], pageUrl: string): Node {
+function breadcrumbs(page: PageForGraph, url: GraphInput["url"], pageUrl: string, trail?: GraphInput["breadcrumbs"]): Node {
+  const items = trail?.length
+    ? trail.map((c, idx) => ({ "@type": "ListItem", position: idx + 1, name: c.label, item: url(c.href) }))
+    : [
+        { "@type": "ListItem", position: 1, name: "Home", item: url("/") },
+        { "@type": "ListItem", position: 2, name: page.title, item: pageUrl },
+      ];
   return {
     "@type": "BreadcrumbList",
     "@id": `${pageUrl}#breadcrumb`,
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: url("/") },
-      { "@type": "ListItem", position: 2, name: page.title, item: pageUrl },
-    ],
+    itemListElement: items,
   };
 }
 
@@ -94,12 +103,12 @@ function menu(blocks: Block[], url: GraphInput["url"], name: string): Node | nul
   return sections.length ? { "@type": "Menu", name, hasMenuSection: sections } : null;
 }
 
-export function pageGraph({ page, site, isHome, url }: GraphInput): { graph: Node; custom: Node[] } {
+export function pageGraph({ page, site, isHome, url, breadcrumbs: trail }: GraphInput): { graph: Node; custom: Node[] } {
   const on = structuredDataSettings(page.seo);
   const pageUrl = isHome ? url("/") : url(`/${page.slug}`);
   const nodes: Node[] = [];
   if (isHome && on.website) nodes.push(...siteNodes(site, url));
-  const crumbs = !isHome && on.breadcrumbs ? breadcrumbs(page, url, pageUrl) : null;
+  const crumbs = !isHome && on.breadcrumbs ? breadcrumbs(page, url, pageUrl, trail) : null;
   nodes.push({
     "@type": "WebPage",
     "@id": `${pageUrl}#webpage`,

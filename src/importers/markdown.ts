@@ -81,13 +81,20 @@ export function splitSections(tokens: Token[], level = 2): { before: Token[]; se
 type TextNode = { type: "text"; text: string; marks?: { type: string; attrs?: Record<string, unknown> }[] };
 
 // Inline Markdown → TipTap text nodes: [label](href) and **bold**.
+// Site-internal links without the WordPress-style trailing slash ("/starbucks-coffee-menu/" → "/starbucks-coffee-menu"),
+// so they don't go through a redirect.
+export function normalizeHref(href: string): string {
+  const m = /^(\/[^?#]*?)\/+([?#].*)?$/.exec(href);
+  return m && m[1] ? `${m[1]}${m[2] ?? ""}` : href;
+}
+
 export function inline(text: string): TextNode[] {
   const out: TextNode[] = [];
   const re = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
   let last = 0;
   for (let m = re.exec(text); m; m = re.exec(text)) {
     if (m.index > last) out.push({ type: "text", text: text.slice(last, m.index) });
-    if (m[1] !== undefined) out.push({ type: "text", text: m[1], marks: [{ type: "link", attrs: { href: m[2] } }] });
+    if (m[1] !== undefined) out.push({ type: "text", text: m[1], marks: [{ type: "link", attrs: { href: normalizeHref(m[2]!) } }] });
     else out.push({ type: "text", text: m[3]!, marks: [{ type: "bold" }] });
     last = m.index + m[0].length;
   }
@@ -95,9 +102,21 @@ export function inline(text: string): TextNode[] {
   return out.filter((n) => n.text !== "");
 }
 
+// A paragraph that is only links, e.g. "[Coffee](#coffee) · [Tea](#tea) | [Food](/food)" → its links; else null.
+export function linksOf(text: string): { label: string; href: string }[] | null {
+  const t = text.trim();
+  if (!/^(\[[^\]]+\]\([^)\s]+\)\s*[·|•,]?\s*)+$/.test(t)) return null;
+  return [...t.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)].map((m) => ({ label: m[1]!, href: normalizeHref(m[2]!) }));
+}
+
+// Markdown → plain text for plain-text fields: "[label](href)" → "label", "**bold**" → "bold".
+export function plainText(text: string): string {
+  return text.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1");
+}
+
 export function linkOf(text: string): { label: string; href: string } | null {
   const m = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(text.trim());
-  return m ? { label: m[1]!, href: m[2]! } : null;
+  return m ? { label: m[1]!, href: normalizeHref(m[2]!) } : null;
 }
 
 // Tokens → a TipTap document (headings, paragraphs, tables).

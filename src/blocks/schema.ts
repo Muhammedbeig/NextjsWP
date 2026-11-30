@@ -66,7 +66,7 @@ export const heroBlock = z.strictObject({
   chips: z.array(z.strictObject({ label: text(40), groups: z.array(key).max(10) })).max(12).default([]),
   note: z.strictObject({ icon: iconValue.optional(), text: text(1000) }).optional(),
   legend: z.array(text(40)).max(6).default([]),
-  links: z.array(z.strictObject({ label: text(40), href: link })).max(12).default([]),
+  links: z.array(z.strictObject({ label: text(80), href: link })).max(12).default([]),
 });
 
 export const sizeGuideBlock = z.strictObject({

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Icon } from "@/site-parts/Icon";
 import { editItem, editText, type Edit } from "./edit";
 import type { BlockOf } from "./schema";
@@ -36,9 +37,15 @@ export function CategoryGrid({ block, colors, edit }: { block: BlockOf<"category
           return (
             <li key={i} {...editItem(edit, `items.${i}`)}>
               {item.href ? (
-                <a href={item.href} className={`${cls} hover:ring-2 hover:ring-primary/20`}>
-                  {inner}
-                </a>
+                item.href.startsWith("/") && !item.href.startsWith("//") ? (
+                  <Link href={item.href} className={`${cls} hover:ring-2 hover:ring-primary/20`}>
+                    {inner}
+                  </Link>
+                ) : (
+                  <a href={item.href} className={`${cls} hover:ring-2 hover:ring-primary/20`}>
+                    {inner}
+                  </a>
+                )
               ) : (
                 <div className={cls}>{inner}</div>
               )}

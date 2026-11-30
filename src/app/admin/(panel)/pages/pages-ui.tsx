@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
-import { ui } from "@/components/ui/styles";
+import { useRouter } from "next/navigation";
+import { useActionState, useState, useTransition } from "react";
+import { statusBadge, ui } from "@/components/ui/styles";
+import { publishManyAction } from "@/site-pages/import-actions";
 import {
   createPageAction,
   deletePageAction,
@@ -58,6 +60,99 @@ function RowButton({
         </span>
       )}
     </form>
+  );
+}
+
+type Row = { id: string; title: string; url: string; status: string; changed: boolean; isHome: boolean; updated: string };
+
+const STATUS: Record<string, string> = { DRAFT: "Draft", REVIEW: "In review", SCHEDULED: "Scheduled", PUBLISHED: "Published", ARCHIVED: "Archived" };
+
+// The page list with selection and "Publish selected" (each page is validated like the editor's Publish).
+export function PagesTable({ rows }: { rows: Row[] }) {
+  const router = useRouter();
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [message, setMessage] = useState<string | null>(null);
+  const [pending, start] = useTransition();
+  const publishable = rows.filter((r) => r.status !== "PUBLISHED" || r.changed);
+  const toggle = (id: string, on: boolean) =>
+    setSelected((s) => {
+      const next = new Set(s);
+      if (on) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+
+  const publish = () =>
+    start(async () => {
+      const res = await publishManyAction([...selected]);
+      setMessage(`Published ${res.published} page(s).${res.errors.length ? ` ${res.errors.length} failed: ${res.errors.map((e) => `${rows.find((r) => r.id === e.id)?.title}: ${e.error}`).join("; ")}` : ""}`);
+      setSelected(new Set());
+      router.refresh();
+    });
+
+  return (
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-center gap-2 text-sm">
+        <button type="button" className={ui.button} disabled={!publishable.length} onClick={() => setSelected(new Set(publishable.map((r) => r.id)))}>
+          Select all unpublished ({publishable.length})
+        </button>
+        {selected.size > 0 && (
+          <>
+            <button type="button" className={ui.button} onClick={() => setSelected(new Set())}>
+              Clear
+            </button>
+            <button type="button" className={ui.primary} disabled={pending} onClick={publish}>
+              {pending ? "Publishing…" : `Publish ${selected.size} selected`}
+            </button>
+          </>
+        )}
+        <span className="text-slate-500">{rows.length} pages</span>
+        {message && (
+          <span role="status" className="text-emerald-800">
+            {message}
+          </span>
+        )}
+      </div>
+      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+        <table className="w-full min-w-[48rem] text-left text-sm">
+          <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+            <tr>
+              <th scope="col" className="w-8 px-3 py-2">
+                <span className="sr-only">Select</span>
+              </th>
+              <th scope="col" className="px-3 py-2">Title</th>
+              <th scope="col" className="px-3 py-2">Status</th>
+              <th scope="col" className="px-3 py-2">Updated</th>
+              <th scope="col" className="px-3 py-2 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((p) => (
+              <tr key={p.id} className="border-t border-slate-100 align-top">
+                <td className="px-3 py-3">
+                  <input type="checkbox" aria-label={`Select ${p.title}`} checked={selected.has(p.id)} onChange={(e) => toggle(p.id, e.target.checked)} />
+                </td>
+                <td className="px-3 py-3">
+                  <Link href={`/admin/pages/${p.id}/edit`} className="font-medium hover:underline">
+                    {p.title}
+                  </Link>
+                  {p.isHome && <span className="ml-2 rounded bg-emerald-100 px-1.5 py-0.5 text-xs font-medium text-emerald-800">Homepage</span>}
+                  <div className="text-xs text-slate-500">{p.url}</div>
+                </td>
+                <td className="px-3 py-3">
+                  <span className={statusBadge(p.status)}>{STATUS[p.status] ?? p.status}</span>
+                  {p.changed && p.status === "PUBLISHED" && <div className="mt-1 text-xs text-amber-700">Unpublished changes</div>}
+                </td>
+                <td className="px-3 py-3 text-slate-500">{new Date(p.updated).toLocaleString()}</td>
+                <td className="px-3 py-3">
+                  <PageRowActions id={p.id} title={p.title} url={p.url} published={p.status === "PUBLISHED"} isHome={p.isHome} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
   );
 }
 

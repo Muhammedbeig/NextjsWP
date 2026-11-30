@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Icon } from "@/site-parts/Icon";
 import { editBlock, editItem, editText, type Edit } from "./edit";
 import { MenuFilter } from "./islands/MenuFilter";
@@ -76,11 +77,17 @@ export function Hero({ block, colors, edit }: { block: BlockOf<"hero">; colors: 
         {block.links.length > 0 && (
           <nav aria-label="Jump to" className="mt-4 flex flex-wrap items-center gap-2 text-sm">
             <span className="text-muted">Jump to:</span>
-            {block.links.map((l, i) => (
-              <a key={i} href={l.href} {...editItem(edit, `links.${i}`)} className="rounded-full border border-line bg-surface-lowest px-3 py-1 font-medium text-primary hover:bg-surface-low">
-                <span {...editText(edit, `links.${i}.label`)}>{l.label}</span>
-              </a>
-            ))}
+            {block.links.map((l, i) =>
+              l.href.startsWith("/") && !l.href.startsWith("//") ? (
+                <Link key={i} href={l.href} {...editItem(edit, `links.${i}`)} className="rounded-full border border-line bg-surface-lowest px-3 py-1 font-medium text-primary hover:bg-surface-low">
+                  <span {...editText(edit, `links.${i}.label`)}>{l.label}</span>
+                </Link>
+              ) : (
+                <a key={i} href={l.href} {...editItem(edit, `links.${i}`)} className="rounded-full border border-line bg-surface-lowest px-3 py-1 font-medium text-primary hover:bg-surface-low">
+                  <span {...editText(edit, `links.${i}.label`)}>{l.label}</span>
+                </a>
+              ),
+            )}
           </nav>
         )}
       </div>

@@ -60,7 +60,8 @@ export function renderRichText(value: unknown): RenderedRichText {
   const words = countWords(doc);
   let html = "";
   try {
-    html = sanitizeRichHtml(generateHTML(doc, richTextExtensions()));
+    const clean = sanitizeRichHtml(generateHTML(doc, richTextExtensions()));
+    html = clean.replace(/<table\b[^>]*>[\s\S]*?<\/table>/g, '<div class="table-frame"><div class="table-scroll">$&</div></div>');
   } catch (error) {
     console.error("Could not render rich text", error);
   }

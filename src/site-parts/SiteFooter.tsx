@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { colorCss } from "@/theme/css";
 import { Icon } from "./Icon";
 import type { Menus } from "./menus";
@@ -60,6 +61,26 @@ export function SiteFooter({ footer, siteTitle, menus, colors, year = new Date()
               </div>
             )}
           </div>
+        )}
+
+        {footer.layout !== "simple" && footer.author && (
+          <section aria-label={footer.author.heading} className="mt-10 overflow-hidden rounded-(--radius-xl) border border-line bg-card/85 shadow-sm">
+            <div className="bg-primary px-5 py-2.5 text-sm font-bold text-on-primary">{footer.author.heading}</div>
+            <div className="space-y-1.5 p-5">
+              <p className="text-sm text-fg">
+                Written by{" "}
+                {footer.author.href ? (
+                  <Link href={footer.author.href} className="font-semibold text-primary underline underline-offset-2 hover:opacity-85">
+                    {footer.author.name}
+                  </Link>
+                ) : (
+                  <span className="font-semibold text-fg">{footer.author.name}</span>
+                )}
+              </p>
+              {footer.author.role && <p className="text-sm font-semibold text-secondary">{footer.author.role}</p>}
+              {footer.author.bio && <p className="text-sm leading-relaxed text-fg/90">{footer.author.bio}</p>}
+            </div>
+          </section>
         )}
 
         {footer.layout !== "simple" && footer.notice && (

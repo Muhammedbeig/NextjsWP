@@ -420,48 +420,92 @@ export function buildHomepage(markdown: string, seo: { seo_title?: string; meta_
 
   const anchorLink = (anchor: string) => `/#${anchor}`;
   const menuLink = (label: string, anchor: string): MenuItem => ({ label, href: anchorLink(anchor) });
+  const pageLink = (label: string, href: string, children?: MenuItem[]): MenuItem => (children?.length ? { label, href, children } : { label, href });
   const menus: HomepageResult["menus"] = {
+    main: {
+      name: "Header menu",
+      items: [
+        pageLink("Drinks Menu", "/starbucks-drinks-menu", [
+          pageLink("Coffee Menu", "/starbucks-coffee-menu"),
+          pageLink("Tea Menu", "/starbucks-tea-menu"),
+          pageLink("Frappuccino Menu", "/starbucks-frappuccino-menu"),
+          pageLink("Refreshers Menu", "/starbucks-refreshers-menu"),
+          pageLink("Protein Drinks Menu", "/starbucks-protein-drinks-menu"),
+        ]),
+        pageLink("Food Menu", "/starbucks-food-menu", [
+          pageLink("Breakfast Menu", "/starbucks-breakfast-menu"),
+          pageLink("Lunch & Sandwich Menu", "/starbucks-lunch-sandwich-menu"),
+          pageLink("Bakery & Dessert Menu", "/starbucks-bakery-menu"),
+        ]),
+        pageLink("Seasonal Menu", "/starbucks-seasonal-menu", [
+          pageLink("Fall Menu", "/starbucks-fall-menu"),
+          pageLink("Holiday & Christmas Menu", "/starbucks-holiday-menu"),
+          pageLink("What’s New on the Menu", "/starbucks-new-menu"),
+          pageLink("Spring Menu", "/starbucks-spring-menu"),
+          pageLink("Summer Menu", "/starbucks-summer-menu"),
+          pageLink("Winter & January Menu", "/starbucks-winter-menu"),
+        ]),
+        pageLink("Secret Menu", "/starbucks-secret-menu"),
+        pageLink("Nutrition", "/starbucks-nutrition-menu"),
+        pageLink("Sizes", "/starbucks-sizes"),
+      ],
+    },
     "category-nav": {
       name: "Category pills",
       items: [
-        menuLink("Hot Coffee", "hot-coffee"),
-        menuLink("Iced Coffee & Cold Brew", "iced-coffee"),
-        menuLink("Matcha & Chai", "matcha-chai"),
-        menuLink("Tea", "tea"),
-        menuLink("Refreshers", "refreshers"),
-        menuLink("Frappuccino", "frappuccino"),
-        menuLink("Breakfast", "breakfast"),
-        menuLink("Bakery", "bakery"),
-        menuLink("Seasonal", "seasonal"),
+        pageLink("Hot Coffee", "/starbucks-coffee-menu"),
+        pageLink("Iced Coffee & Cold Brew", "/starbucks-cold-brew-menu"),
+        pageLink("Matcha & Chai", "/starbucks-matcha-menu"),
+        pageLink("Tea", "/starbucks-tea-menu"),
+        pageLink("Refreshers", "/starbucks-refreshers-menu"),
+        pageLink("Frappuccino", "/starbucks-frappuccino-menu"),
+        pageLink("Breakfast", "/starbucks-breakfast-menu"),
+        pageLink("Bakery", "/starbucks-bakery-menu"),
+        pageLink("Seasonal", "/starbucks-seasonal-menu"),
         menuLink("Price Matrix 2026", "price-matrix"),
-        menuLink("Cup Sizes", "sizes"),
+        pageLink("Cup Sizes", "/starbucks-sizes"),
       ],
     },
     "footer-beverages": {
       name: "Footer: beverages",
       items: [
-        menuLink("Hot coffee & espresso", "hot-coffee"),
-        menuLink("Iced coffee & cold brew", "iced-coffee"),
-        menuLink("Matcha, chai & tea", "matcha-chai"),
-        menuLink("Refreshers & Energy", "refreshers"),
-        menuLink("Frappuccino blended drinks", "frappuccino"),
+        pageLink("Hot coffee & espresso", "/starbucks-coffee-menu"),
+        pageLink("Iced coffee & cold brew", "/starbucks-cold-brew-menu"),
+        pageLink("Matcha, chai & tea", "/starbucks-tea-menu"),
+        pageLink("Refreshers & Energy", "/starbucks-refreshers-menu"),
+        pageLink("Frappuccino blended drinks", "/starbucks-frappuccino-menu"),
       ],
     },
     "footer-food": {
       name: "Footer: food",
-      items: [menuLink("Breakfast sandwiches & egg bites", "breakfast"), menuLink("Bakery", "bakery"), menuLink("Lunch", "lunch"), menuLink("Cake pops & treats", "treats"), menuLink("Seasonal menu", "seasonal")],
+      items: [
+        pageLink("Breakfast sandwiches & egg bites", "/starbucks-breakfast-menu"),
+        pageLink("Bakery", "/starbucks-bakery-menu"),
+        pageLink("Lunch", "/starbucks-lunch-sandwich-menu"),
+        pageLink("Cake pops & treats", "/starbucks-cake-pops-menu"),
+        pageLink("Seasonal menu", "/starbucks-seasonal-menu"),
+      ],
     },
     "footer-guides": {
       name: "Footer: guides",
       items: [
-        menuLink("Cup sizes", "sizes"),
+        pageLink("Cup sizes", "/starbucks-sizes"),
         menuLink("Category price ranges", "menu-category-prices"),
-        menuLink("Add-in & customization costs", "customization-prices"),
+        pageLink("Add-in & customization costs", "/starbucks-customizations"),
         menuLink("Prices by city & state", "regional-prices"),
         menuLink("Frequently asked questions", "faq"),
       ],
     },
-    "footer-legal": { name: "Footer: legal", items: [{ label: "About" }, { label: "Editorial Policy" }] },
+    "footer-legal": {
+      name: "Footer: legal",
+      items: [
+        pageLink("About", "/about"),
+        pageLink("Contact Us", "/contact"),
+        pageLink("Editorial Policy", "/editorial-policy"),
+        pageLink("Privacy Policy", "/privacy-policy"),
+        pageLink("Terms & Disclaimer", "/terms"),
+      ],
+    },
   };
 
   const disclaimer = paragraphs(later["choose-order"].tokens).at(-1) ?? "";
@@ -469,9 +513,17 @@ export function buildHomepage(markdown: string, seo: { seo_title?: string; meta_
     title: plain[0]!,
     tagline: "US menu prices, sizes and nutrition",
     lang: "en",
+    favicon: "/uploads/starbucks/favicon.png",
     homepage: "home",
+    organization: {
+      type: "Organization",
+      name: plain[0]!,
+      logo: "/uploads/starbucks/brand-mark.png",
+      description: "An independent menu guide with photos, serving sizes, standard calories and Avg US Price planning guides for Starbucks drinks and food in the United States.",
+      sameAs: [],
+    },
     header: {
-      layout: "logo-search-actions",
+      layout: "logo-left",
       position: "sticky",
       height: 80,
       background: "surface-container-lowest/95",
@@ -488,7 +540,7 @@ export function buildHomepage(markdown: string, seo: { seo_title?: string; meta_
         endVisibility: { hideBelow: "md" },
       },
       logo: { height: 32, title: "Starbucks Menu", titleColor: "primary", subtitle: "US Prices, Sizes & Nutrition" },
-      search: { placeholder: "Search drinks, bakery, breakfast, sizes…", badge: `${cards.length} Items`, visibility: { hideBelow: "lg" }, action: "/" },
+      nav: { menu: "main", style: "links", active: { color: "primary" } },
       actions: [{ type: "chip", icon: "location_on", text: "Avg US Price", visibility: { hideBelow: "sm" } }],
       subnav: { menu: "category-nav", style: "pills", background: "surface-container-low", active: { background: "primary-container", color: "on-primary" }, scroll: "horizontal" },
     },
@@ -507,6 +559,13 @@ export function buildHomepage(markdown: string, seo: { seo_title?: string; meta_
         { heading: "Food & Nutrition", menu: "footer-food" },
         { heading: "Price Guides & Policy", menu: "footer-guides" },
       ],
+      author: {
+        heading: "About the author",
+        name: "David Livingstone",
+        href: "/author/david-livingstone",
+        role: "Food Pricing Analyst & Beverage Industry Researcher",
+        bio: "David Livingstone is a food pricing analyst and beverage industry researcher specializing in U.S. café menu economics, regional price variations, cup-size value, and standard nutrition comparisons.",
+      },
       notice: {
         icon: "gavel",
         title: "Consumer Disclaimer & Editorial Notice",

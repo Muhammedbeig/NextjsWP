@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getSiteConfig, getTheme } from "@/lib/settings";
+import { pageBreadcrumbs } from "@/site-pages/breadcrumbs";
 import { getPublishedPage } from "@/site-pages/queries";
 import { pageMetadata, PageView } from "@/site-pages/PageView";
 
@@ -33,5 +34,6 @@ export default async function SitePage({ params }: Props) {
   const site = await getSiteConfig();
   // The homepage's page is canonical at "/"; its own slug is not a second copy.
   if (site.homepage === page.slug) permanentRedirect("/");
-  return <PageView page={page} colors={(await getTheme()).colors} site={site} isHome={false} />;
+  const [colors, breadcrumbs] = await Promise.all([getTheme().then((t) => t.colors), pageBreadcrumbs(page.slug, page.title)]);
+  return <PageView page={page} colors={colors} site={site} isHome={false} breadcrumbs={breadcrumbs} />;
 }

@@ -111,6 +111,15 @@ export const footerSchema = z.strictObject({
     })
     .optional(),
   columns: z.array(z.strictObject({ heading: text(60), menu: tokenName })).max(5).default([]),
+  author: z
+    .strictObject({
+      heading: text(80).default("About the author"),
+      name: text(100),
+      href: link.optional(),
+      role: text(120).optional(),
+      bio: text(500).optional(),
+    })
+    .optional(),
   notice: z.strictObject({ icon: iconValue.optional(), title: text(120).optional(), body: text(4000) }).optional(),
   bottom: z
     .strictObject({ copyright: text(300).optional(), menu: tokenName.optional() })
