@@ -5,6 +5,7 @@ import { DataTable } from "./DataTable";
 import type { Edit } from "./edit";
 import { Faq } from "./Faq";
 import { Hero } from "./Hero";
+import { NutritionCalculator } from "./NutritionCalculator";
 import { PriceCards } from "./PriceCards";
 import { ProductGrid } from "./ProductGrid";
 import type { Block, BlockOf } from "./schema";
@@ -43,6 +44,8 @@ export function BlockList({ blocks, colors, editing = false }: { blocks: Block[]
         return <RichTextBlock key={i} block={block} colors={colors} edit={edit} />;
       case "faq":
         return <Faq key={i} block={block} colors={colors} edit={edit} />;
+      case "nutritionCalculator":
+        return <NutritionCalculator key={i} block={block} colors={colors} edit={edit} />;
     }
   });
 }

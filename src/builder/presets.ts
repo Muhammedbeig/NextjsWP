@@ -84,4 +84,10 @@ export const BLOCK_PRESETS: BlockPreset[] = [
     description: "Questions and answers (adds FAQ structured data)",
     value: { type: "faq", title: "Frequently asked questions", items: [{ question: "A common question?", answer: "A clear, short answer." }] },
   },
+  {
+    type: "nutritionCalculator",
+    label: "Nutrition calculator",
+    description: "Interactive Starbucks drink & food calorie, macro, and price calculator",
+    value: { type: "nutritionCalculator", anchor: "interactive-calculator", eyebrow: "Interactive tool", eyebrowIcon: "calculate", title: "Interactive Starbucks Calorie & Macro Calculator" },
+  },
 ];

@@ -42,6 +42,8 @@ function CardImage({ image }: { image: NonNullable<Product["image"]> }) {
 export function ProductCard({ item, group, counted, edit, at }: { item: Product; group?: string; counted: boolean; edit?: Edit; at?: string }) {
   const grande = item.sizes.find((s) => /^grande/i.test(s.size)) ?? item.sizes[0];
   const price = grande ? priceNumber(grande.price) : null;
+  const searchTokens = `${item.name} ${item.description ?? ""} ${group ?? ""} ${item.sizes.map((s) => s.size).join(" ")}`.toLowerCase();
+  const sizeTokens = item.sizes.map((s) => s.size.toLowerCase().split(/\s+/)[0]).filter(Boolean).join(",");
   const cols = item.sizes.length >= 5 ? "grid-cols-3" : item.sizes.length === 1 ? "grid-cols-1" : "grid-cols-2";
   const t = (rel: string) => (at ? editText(edit, `${at}.${rel}`) : {});
   return (
@@ -49,11 +51,16 @@ export function ProductCard({ item, group, counted, edit, at }: { item: Product;
       {...(at ? editItem(edit, at) : {})}
       data-menu-item=""
       data-name={item.name.toLowerCase()}
+      data-label={item.name}
+      data-search={searchTokens}
+      data-sizes={sizeTokens}
       data-group={group}
       data-count={counted ? undefined : "false"}
       data-rank={item.rank}
       data-price={price ?? undefined}
       data-cal={item.calories}
+      data-img={item.image?.src}
+      data-price-text={grande?.price}
       className="flex flex-col justify-between rounded-2xl bg-surface-lowest p-4 shadow-md transition hover:shadow-xl"
     >
       <div>

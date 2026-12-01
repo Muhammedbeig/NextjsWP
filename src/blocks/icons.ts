@@ -13,8 +13,12 @@ export function blockIcons(blocks: Block[]): string[] {
     if (b.type === "hero") {
       b.stats.forEach((s) => add(s.icon));
       add(b.note?.icon);
-      if (b.search) found.add("search");
+      if (b.search) {
+        found.add("search");
+        found.add("tune");
+      }
     }
+    if (b.type === "nutritionCalculator") found.add("calculate");
     if (b.type === "sizeGuide") b.sizes.forEach((s) => add(s.icon));
     if (b.type === "categoryGrid") b.items.forEach((i) => add(i.icon));
     if (b.type === "priceCards") {

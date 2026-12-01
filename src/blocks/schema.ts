@@ -147,6 +147,11 @@ export const faqBlock = z.strictObject({
   items: z.array(z.strictObject({ question: text(300), answer: text(3000) })).max(50),
 });
 
+export const nutritionCalculatorBlock = z.strictObject({
+  type: z.literal("nutritionCalculator"),
+  ...section,
+});
+
 export const blockSchema = z.discriminatedUnion("type", [
   heroBlock,
   sizeGuideBlock,
@@ -157,6 +162,7 @@ export const blockSchema = z.discriminatedUnion("type", [
   barChartBlock,
   richTextBlock,
   faqBlock,
+  nutritionCalculatorBlock,
 ]);
 
 export const pageBlocksSchema = z.array(blockSchema).max(200);
