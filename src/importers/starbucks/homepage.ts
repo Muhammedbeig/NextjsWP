@@ -326,7 +326,7 @@ export function buildHomepage(markdown: string, seo: { seo_title?: string; meta_
       allLabel: "All categories",
       options: [...new Set(matrixCards.map((c) => c.group))].map((g) => ({ value: g, label: label(g) })),
     },
-    footnote: "Avg US Price planning guides by size, not live store quotes. Prices reviewed October 2026.",
+    footnote: "Avg US Price planning guides by size, not live store quotes. Prices reviewed 12/1/2026.",
     footnoteEnd: "Cal. = standard recipe for the item's named serving",
   };
 
@@ -552,7 +552,7 @@ export function buildHomepage(markdown: string, seo: { seo_title?: string; meta_
         icon: { name: "local_cafe", color: "primary", size: 28 },
         title: plain[0]!,
         text: "An independent menu guide with photos, serving sizes, standard calories and Avg US Price planning guides for Starbucks drinks and food in the United States.",
-        meta: { icon: "schedule", text: "Prices reviewed October 2026" },
+        meta: { icon: "schedule", text: "Prices reviewed 12/1/2026" },
       },
       columns: [
         { heading: "Beverage Catalog", menu: "footer-beverages" },
