@@ -14,32 +14,32 @@ const BADGE = {
 };
 
 // Card widths: 1 column on phones, 2 from 768 px, 3 from 1024 px inside the container.
-const CARD_SIZES = "(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw";
+const CARD_SIZES = "(min-width: 1024px) 380px, (min-width: 768px) 46vw, calc(100vw - 64px)";
 
 // Uploaded photos get responsive WebP sizes; outside images are shown as they are.
-function CardImage({ image }: { image: NonNullable<Product["image"]> }) {
+function CardImage({ image, fallbackAlt, blurFill = false }: { image: NonNullable<Product["image"]>; fallbackAlt: string; blurFill?: boolean }) {
   const local = image.src.startsWith("/uploads/");
   const width = image.width ?? 800;
   const height = image.height ?? 800;
+  const alt = image.alt || fallbackAlt;
   if (!local) {
     return (
       <>
         {/* eslint-disable-next-line @next/next/no-img-element -- remote image, not optimized */}
-        <img src={image.src} alt={image.alt} width={width} height={height} loading="lazy" decoding="async" className="card-media-img" />
+        <img src={image.src} alt={alt} width={width} height={height} loading="lazy" decoding="async" className="card-media-img" />
       </>
     );
   }
   return (
     <>
-      {/* A tiny copy for the theme's "blurred fill" option; hidden (and not loaded) otherwise. */}
-      <Image src={image.src} alt="" aria-hidden width={64} height={Math.round((64 * height) / width)} sizes="64px" className="card-media-blur" />
-      <Image src={image.src} alt={image.alt} width={width} height={height} sizes={CARD_SIZES} className="card-media-img" />
+      {blurFill && <Image src={image.src} alt="" aria-hidden width={64} height={Math.round((64 * height) / width)} sizes="64px" decoding="async" className="card-media-blur" />}
+      <Image src={image.src} alt={alt} width={width} height={height} sizes={CARD_SIZES} decoding="async" className="card-media-img" />
     </>
   );
 }
 
 // The reference unit (DESIGN.md "Menu Item Card"): photo, badges, name, serving, note, every size with its price.
-export function ProductCard({ item, group, counted, edit, at }: { item: Product; group?: string; counted: boolean; edit?: Edit; at?: string }) {
+export function ProductCard({ item, group, counted, edit, at, blurFill = false }: { item: Product; group?: string; counted: boolean; edit?: Edit; at?: string; blurFill?: boolean }) {
   const grande = item.sizes.find((s) => /^grande/i.test(s.size)) ?? item.sizes[0];
   const price = grande ? priceNumber(grande.price) : null;
   const searchTokens = `${item.name} ${item.description ?? ""} ${group ?? ""} ${item.sizes.map((s) => s.size).join(" ")}`.toLowerCase();
@@ -66,7 +66,7 @@ export function ProductCard({ item, group, counted, edit, at }: { item: Product;
       <div>
         {/* Frame shape, fit, fill, padding, corners and zoom come from the theme (Appearance → Images), for every card at once. */}
         <div className="card-media mb-4 w-full">
-          {item.image && <CardImage image={item.image} />}
+          {item.image && <CardImage image={item.image} fallbackAlt={item.name} blurFill={blurFill} />}
           <div className="absolute left-3 top-3 z-10 flex flex-wrap gap-1.5">
             {item.calories !== undefined && <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${BADGE.neutral}`}>{item.calories} Cal</span>}
             {item.badges.map((b, i) => (
@@ -136,7 +136,7 @@ function Comparison({ table, id, edit }: { table: Table; id: string; edit?: Edit
   );
 }
 
-export function ProductGrid({ block, colors, index, edit }: { block: BlockOf<"productGrid">; colors: Record<string, string>; index: number; edit?: Edit }) {
+export function ProductGrid({ block, colors, index, edit, blurFill = false }: { block: BlockOf<"productGrid">; colors: Record<string, string>; index: number; edit?: Edit; blurFill?: boolean }) {
   const gridId = `grid-${block.anchor ?? index}`;
   return (
     <Section
@@ -148,7 +148,7 @@ export function ProductGrid({ block, colors, index, edit }: { block: BlockOf<"pr
     >
       <div id={gridId} className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {block.items.map((item, i) => (
-          <ProductCard key={i} item={item} group={item.group ?? block.group} counted={block.countInFilter} edit={edit} at={`items.${i}`} />
+          <ProductCard key={i} item={item} group={item.group ?? block.group} counted={block.countInFilter} edit={edit} at={`items.${i}`} blurFill={blurFill} />
         ))}
       </div>
       {block.notes.map((n, i) => (

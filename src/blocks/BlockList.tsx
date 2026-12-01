@@ -22,7 +22,7 @@ function RichTextBlock({ block, colors, edit }: { block: BlockOf<"richText">; co
 
 // Block registry: type → renderer (SPEC.md §8.5). Blocks were validated by pageBlocksSchema before they get here.
 // `editing` is only set by the visual editor's canvas, which adds data-edit-* markers.
-export function BlockList({ blocks, colors, editing = false }: { blocks: Block[]; colors: Record<string, string>; editing?: boolean }) {
+export function BlockList({ blocks, colors, editing = false, blurFill = false }: { blocks: Block[]; colors: Record<string, string>; editing?: boolean; blurFill?: boolean }) {
   return blocks.map((block, i) => {
     const edit: Edit = editing ? { block: i } : undefined;
     switch (block.type) {
@@ -31,7 +31,7 @@ export function BlockList({ blocks, colors, editing = false }: { blocks: Block[]
       case "sizeGuide":
         return <SizeGuide key={i} block={block} colors={colors} edit={edit} />;
       case "productGrid":
-        return <ProductGrid key={i} block={block} colors={colors} index={i} edit={edit} />;
+        return <ProductGrid key={i} block={block} colors={colors} index={i} edit={edit} blurFill={blurFill} />;
       case "categoryGrid":
         return <CategoryGrid key={i} block={block} colors={colors} edit={edit} />;
       case "dataTable":

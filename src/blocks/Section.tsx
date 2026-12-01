@@ -60,7 +60,7 @@ export function Section({
 }) {
   const hasHeader = block.eyebrow || block.title || block.intro || aside;
   return (
-    <section id={block.anchor} {...data} {...editBlock(edit)} className={`scroll-mt-40 ${block.background === "tinted" ? "my-6 bg-surface-low" : ""}`}>
+    <section id={block.anchor} {...data} {...editBlock(edit)} className={`section-deferred scroll-mt-40 ${block.background === "tinted" ? "my-6 bg-surface-low" : ""}`}>
       <div className={`${CONTAINER} py-10 md:py-12`}>
         {hasHeader && (
           <div className="mb-6 flex flex-col justify-between gap-3 md:flex-row md:items-end">

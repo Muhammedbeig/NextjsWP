@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { IconGlyph } from "@/site-parts/icon-paths";
 
 type Chip = { label: string; groups: string[] };
 type Count = { shown: number; total: number };
@@ -156,9 +157,7 @@ export function MenuFilter({ placeholder, chips, allLabel }: { placeholder: stri
     <div ref={onMount} className="relative z-20 mb-6 rounded-2xl bg-surface-lowest p-4 shadow-lg">
       <div className="relative z-30 mb-3 flex flex-wrap items-center gap-2 sm:flex-nowrap">
         <div className="flex min-w-0 flex-1 items-center rounded-xl bg-surface-low transition focus-within:bg-surface-lowest focus-within:ring-2 focus-within:ring-primary">
-          <span aria-hidden className="material-symbols-outlined ml-3.5 shrink-0 text-[22px] text-outline">
-            search
-          </span>
+          <IconGlyph name="search" size={22} className="ml-3.5 shrink-0 text-outline" />
           <label htmlFor="menu-filter" className="sr-only">
             Search drinks, food, sizes, or ingredients
           </label>
@@ -189,9 +188,7 @@ export function MenuFilter({ placeholder, chips, allLabel }: { placeholder: stri
             showFilters || activeFiltersCount > 0 ? "border-primary bg-primary/10 text-primary" : "border-line bg-surface-low text-fg hover:bg-surface-mid"
           }`}
         >
-          <span aria-hidden className="material-symbols-outlined text-[18px]">
-            tune
-          </span>
+          <IconGlyph name="tune" size={18} />
           <span>Filters{activeFiltersCount > 0 ? ` (${activeFiltersCount})` : ""}</span>
         </button>
 
@@ -226,7 +223,7 @@ export function MenuFilter({ placeholder, chips, allLabel }: { placeholder: stri
                   >
                     {h.img && (
                       // eslint-disable-next-line @next/next/no-img-element -- quick-jump thumbnail
-                      <img src={h.img} alt="" className="h-10 w-10 shrink-0 rounded-lg bg-surface-low object-contain" />
+                      <img src={h.img} alt="" width={40} height={40} loading="lazy" decoding="async" className="h-10 w-10 shrink-0 rounded-lg bg-surface-low object-contain" />
                     )}
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-semibold text-fg">{h.name}</span>

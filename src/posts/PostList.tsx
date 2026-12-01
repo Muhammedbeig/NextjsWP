@@ -23,7 +23,7 @@ export function PostList({ posts, empty = "No posts yet." }: { posts: PostListIt
           </div>
           {post.coverImage && (
             // eslint-disable-next-line @next/next/no-img-element -- uploaded cover image
-            <img src={post.coverImage} alt="" className="hidden h-28 w-40 shrink-0 rounded-lg object-cover sm:block" />
+            <img src={post.coverImage} alt={post.title || "Article thumbnail"} width={160} height={112} loading="lazy" decoding="async" className="hidden h-28 w-40 shrink-0 rounded-lg object-cover sm:block" />
           )}
         </li>
       ))}

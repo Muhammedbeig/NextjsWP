@@ -35,7 +35,7 @@ export function SiteFooter({ footer, siteTitle, menus, colors, year = new Date()
                 <div className="flex items-center gap-2">
                   {brand.logo ? (
                     // eslint-disable-next-line @next/next/no-img-element -- uploaded logo
-                    <img src={brand.logo.src} alt={brand.logo.alt || siteTitle} className="h-8 w-auto" />
+                    <img src={brand.logo.src} alt={brand.logo.alt || siteTitle} loading="lazy" decoding="async" className="h-8 w-auto" />
                   ) : (
                     <Icon icon={brand.icon} colors={colors} size={28} />
                   )}

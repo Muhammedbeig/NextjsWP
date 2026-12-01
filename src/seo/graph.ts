@@ -103,12 +103,34 @@ function menu(blocks: Block[], url: GraphInput["url"], name: string): Node | nul
   return sections.length ? { "@type": "Menu", name, hasMenuSection: sections } : null;
 }
 
+function primaryImageNode(page: PageForGraph, url: GraphInput["url"]): Node | null {
+  if (page.seo.ogImage) {
+    return { "@type": "ImageObject", url: absolute(page.seo.ogImage, url), caption: page.seo.title || page.title };
+  }
+  for (const b of page.blocks) {
+    if (b.type === "productGrid") {
+      const first = b.items.find((i) => i.image?.src);
+      if (first?.image) {
+        return {
+          "@type": "ImageObject",
+          url: absolute(first.image.src, url),
+          caption: first.image.alt || first.name,
+          ...(first.image.width ? { width: first.image.width } : {}),
+          ...(first.image.height ? { height: first.image.height } : {}),
+        };
+      }
+    }
+  }
+  return null;
+}
+
 export function pageGraph({ page, site, isHome, url, breadcrumbs: trail }: GraphInput): { graph: Node; custom: Node[] } {
   const on = structuredDataSettings(page.seo);
   const pageUrl = isHome ? url("/") : url(`/${page.slug}`);
   const nodes: Node[] = [];
   if (isHome && on.website) nodes.push(...siteNodes(site, url));
   const crumbs = !isHome && on.breadcrumbs ? breadcrumbs(page, url, pageUrl, trail) : null;
+  const primaryImage = primaryImageNode(page, url);
   nodes.push({
     "@type": "WebPage",
     "@id": `${pageUrl}#webpage`,
@@ -117,6 +139,7 @@ export function pageGraph({ page, site, isHome, url, breadcrumbs: trail }: Graph
     ...(page.seo.description ? { description: page.seo.description } : {}),
     inLanguage: site.lang,
     isPartOf: { "@id": url("/#website") },
+    ...(primaryImage ? { primaryImageOfPage: primaryImage } : {}),
     ...(page.updatedAt ? { dateModified: page.updatedAt.toISOString() } : {}),
     ...(crumbs ? { breadcrumb: { "@id": crumbs["@id"] } } : {}),
   });

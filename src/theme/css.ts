@@ -8,8 +8,10 @@ import { HEX } from "./values";
 const MOBILE = "@media (max-width: 767.98px)";
 const COLOR_VALUE = /^([a-z][a-z0-9-]{0,39})(?:\/(100|[1-9]?\d))?$/;
 
-const fontStack = (name: string, serifish = false) =>
-  `"${name}", ${serifish ? "ui-serif, Georgia, serif" : "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"}`;
+const fontStack = (name: string, serifish = false) => {
+  const varPrefix = name === "Plus Jakarta Sans" ? "var(--font-jakarta), " : "";
+  return `${varPrefix}"${name}", ${serifish ? "ui-serif, Georgia, serif" : "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif"}`;
+};
 
 function shadowCss(layers: ShadowLayer[]): string {
   if (layers.length === 0) return "none";
@@ -54,6 +56,11 @@ const ROLE_SELECTORS: Partial<Record<TypeRole, string[]>> = {
   body: [".rich-text"],
 };
 
+export function usesBlurFill(theme: Theme): boolean {
+  const img = theme.images.card;
+  return img.aspect !== "auto" && img.fit === "contain" && img.fill === "blur";
+}
+
 // Product-card photo frame: .card-media (frame), .card-media-img (photo), .card-media-blur (blurred fill copy).
 function cardImageCss(theme: Theme, colors: Record<string, string>): string[] {
   const img = theme.images.card;
@@ -65,7 +72,7 @@ function cardImageCss(theme: Theme, colors: Record<string, string>): string[] {
       : "var(--role-card)";
   const radius = img.radius && theme.radius[img.radius] ? `var(--radius-${img.radius})` : "0";
   const zoom = img.zoom === 100 ? "none" : `scale(${img.zoom / 100})`;
-  const blur = !auto && img.fit === "contain" && img.fill === "blur";
+  const blur = usesBlurFill(theme);
   return [
     `.card-media { position: relative; overflow: hidden; isolation: isolate; aspect-ratio: ${auto ? "auto" : img.aspect.replace("/", " / ")}; background: ${background}; padding: ${img.padding}px; border-radius: ${radius}; }`,
     `.card-media-img { position: relative; display: block; width: 100%; height: ${auto ? "auto" : "100%"}; object-fit: ${img.fit}; object-position: ${img.position}; transform: ${zoom}; }`,

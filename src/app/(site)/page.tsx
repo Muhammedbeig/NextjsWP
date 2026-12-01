@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getSiteConfig, getTheme } from "@/lib/settings";
+import { usesBlurFill } from "@/theme/css";
 import { listPublicPosts } from "@/posts/queries";
 import { PostList } from "@/posts/PostList";
 import { getPublishedPage } from "@/site-pages/queries";
@@ -25,7 +26,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const page = await homepage();
   const site = await getSiteConfig();
-  if (page) return <PageView page={page} colors={(await getTheme()).colors} site={site} isHome />;
+  if (page) {
+    const theme = await getTheme();
+    return <PageView page={page} colors={theme.colors} blurFill={usesBlurFill(theme)} site={site} isHome />;
+  }
 
   const { posts, pages } = await listPublicPosts({}, 1);
   return (

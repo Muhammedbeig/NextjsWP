@@ -44,7 +44,7 @@ export function PostView({ post, settings }: { post: FullPost; settings: BylineS
 
       {post.coverImage && (
         // eslint-disable-next-line @next/next/no-img-element -- uploaded cover image
-        <img src={post.coverImage} alt="" className="mt-8 aspect-video w-full rounded-xl object-cover" />
+        <img src={post.coverImage} alt={post.title || "Article cover image"} width={1200} height={675} fetchPriority="high" decoding="async" className="mt-8 aspect-video w-full rounded-xl object-cover" />
       )}
 
       {showToc && (

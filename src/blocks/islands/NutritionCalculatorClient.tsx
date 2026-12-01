@@ -417,7 +417,7 @@ export function NutritionCalculatorClient() {
                   >
                     {it.image && (
                       // eslint-disable-next-line @next/next/no-img-element -- calculator picker thumbnail
-                      <img src={it.image} alt="" className="h-11 w-11 shrink-0 rounded-lg bg-surface-lowest object-contain" />
+                      <img src={it.image} alt="" width={44} height={44} loading="lazy" decoding="async" className="h-11 w-11 shrink-0 rounded-lg bg-surface-lowest object-contain" />
                     )}
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-xs font-bold text-fg">{it.name}</span>

@@ -13,7 +13,7 @@ const TONE = {
 // Two columns: explanation and tip on the left, priced add-ons on the right (design "Add-Ins & Customizations").
 export function PriceCards({ block, colors, edit }: { block: BlockOf<"priceCards">; colors: Record<string, string>; edit?: Edit }) {
   return (
-    <section id={block.anchor} {...editBlock(edit)} className={`scroll-mt-40 ${block.background === "tinted" ? "bg-surface-low" : ""}`}>
+    <section id={block.anchor} {...editBlock(edit)} className={`section-deferred scroll-mt-40 ${block.background === "tinted" ? "bg-surface-low" : ""}`}>
       <div className={`${CONTAINER} py-10 md:py-12`}>
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">

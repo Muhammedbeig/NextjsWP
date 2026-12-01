@@ -1,3 +1,4 @@
+import { hasSvgIcon } from "@/site-parts/icon-paths";
 import { FONT_FAMILY } from "./values";
 
 // Curated Google Fonts with the weights each one has. Typed-in fonts ask for 400 and 700.
@@ -41,9 +42,9 @@ export function googleFontsUrl(families: string[]): string | null {
   return `https://fonts.googleapis.com/css2?${params.join("&")}&display=swap`;
 }
 
-// Material Symbols limited to the icons a page uses (Google requires them sorted).
+// Material Symbols limited to unmapped icons a page uses (mapped icons render as inline SVG).
 export function iconFontUrl(names: Iterable<string>): string | null {
-  const list = [...new Set(names)].filter((n) => /^[a-z0-9_]{1,40}$/.test(n)).sort();
+  const list = [...new Set(names)].filter((n) => /^[a-z0-9_]{1,40}$/.test(n) && !hasSvgIcon(n)).sort();
   if (list.length === 0) return null;
   return `https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&icon_names=${list.join(",")}&display=block`;
 }

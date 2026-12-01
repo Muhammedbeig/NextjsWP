@@ -8,7 +8,7 @@ const BAR = { base: "bg-outline", high: "bg-primary-container", low: "bg-seconda
 export function BarChart({ block, colors, edit }: { block: BlockOf<"barChart">; colors: Record<string, string>; edit?: Edit }) {
   const max = Math.max(...block.chart.bars.map((b) => b.value), 1);
   return (
-    <section id={block.anchor} {...editBlock(edit)} className="scroll-mt-40">
+    <section id={block.anchor} {...editBlock(edit)} className="section-deferred scroll-mt-40">
       <div className={`${CONTAINER} py-10 md:py-12`}>
         <div className="grid grid-cols-1 items-center gap-8 rounded-3xl bg-surface-lowest p-6 shadow-sm md:p-8 lg:grid-cols-2">
           <div>

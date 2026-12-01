@@ -68,6 +68,7 @@ body {
 /* In the base layer so the theme's type roles (components layer) set sizes when a theme is present.
    Rich text: the public post body, author bios and the editor itself. */
 @layer base {
+  .section-deferred { content-visibility: auto; contain-intrinsic-size: auto 560px; }
   .rich-text { color: var(--role-text, #1e293b); font-size: 1.125rem; line-height: 1.75; overflow-wrap: break-word; }
   .rich-text > * + * { margin-top: 1.25em; }
   .rich-text h2 { margin-top: 2em; font-size: 1.75rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; scroll-margin-top: 7rem; }

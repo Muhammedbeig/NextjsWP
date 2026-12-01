@@ -15,7 +15,7 @@ export function Hero({ block, colors, edit }: { block: BlockOf<"hero">; colors: 
       <div className={`${CONTAINER} relative py-10`}>
         {block.badge && (
           <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary shadow-sm">
-            <span aria-hidden className="inline-block h-2.5 w-2.5 animate-pulse rounded-full bg-primary motion-reduce:animate-none" />
+            <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-primary" />
             <span {...editText(edit, "badge")}>{block.badge}</span>
           </p>
         )}
@@ -85,7 +85,13 @@ export function Hero({ block, colors, edit }: { block: BlockOf<"hero">; colors: 
                   <span {...editText(edit, `links.${i}.label`)}>{l.label}</span>
                 </Link>
               ) : (
-                <a key={i} href={l.href} {...editItem(edit, `links.${i}`)} className="rounded-full border border-line bg-surface-lowest px-3 py-1 font-medium text-primary hover:bg-surface-low">
+                <a
+                  key={i}
+                  href={l.href}
+                  aria-label={l.href.startsWith("#") ? `${l.label} menu section` : undefined}
+                  {...editItem(edit, `links.${i}`)}
+                  className="rounded-full border border-line bg-surface-lowest px-3 py-1 font-medium text-primary hover:bg-surface-low"
+                >
                   <span {...editText(edit, `links.${i}.label`)}>{l.label}</span>
                 </a>
               ),

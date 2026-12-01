@@ -8,7 +8,7 @@ export function Avatar({ name, src, size = 40 }: { name: string; src: string | n
   const style = { width: size, height: size };
   return src ? (
     // eslint-disable-next-line @next/next/no-img-element -- uploaded avatars
-    <img src={src} alt="" width={size} height={size} style={style} className="shrink-0 rounded-full border-2 border-white object-cover" />
+    <img src={src} alt={name} width={size} height={size} loading="lazy" decoding="async" style={style} className="shrink-0 rounded-full border-2 border-white object-cover" />
   ) : (
     <span
       aria-hidden

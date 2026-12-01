@@ -6,6 +6,7 @@ import { CanvasBridge } from "@/builder/CanvasBridge";
 import { requireRole } from "@/lib/auth/guard";
 import { db } from "@/lib/db";
 import { getTheme } from "@/lib/settings";
+import { usesBlurFill } from "@/theme/css";
 import { draftOf } from "@/site-pages/draft";
 import { SiteChrome } from "@/site-parts/SiteChrome";
 
@@ -31,7 +32,7 @@ export default async function CanvasPage({ params }: { params: Promise<{ id: str
             <p className="mt-2">Use “Add section” in the outline on the left to add your first section.</p>
           </div>
         ) : (
-          <BlockList blocks={draft.blocks} colors={theme.colors} editing />
+          <BlockList blocks={draft.blocks} colors={theme.colors} blurFill={usesBlurFill(theme)} editing />
         )}
       </main>
       <CanvasBridge />

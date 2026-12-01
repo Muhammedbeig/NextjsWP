@@ -99,7 +99,7 @@ function Logo({ header, siteTitle, colors }: { header: HeaderConfig; siteTitle: 
     <Link href="/" className="flex min-w-0 shrink-0 items-center gap-2.5">
       {logo.image && (
         // eslint-disable-next-line @next/next/no-img-element -- uploaded logo, any size
-        <img src={logo.image.src} alt={logo.image.alt || siteTitle} style={{ height: logo.height }} className="w-auto" />
+        <img src={logo.image.src} alt={logo.image.alt || siteTitle} fetchPriority="high" decoding="async" style={{ height: logo.height }} className="w-auto" />
       )}
       {(title || logo.subtitle) && (
         <span className="min-w-0 leading-tight">

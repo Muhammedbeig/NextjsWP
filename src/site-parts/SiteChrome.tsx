@@ -1,4 +1,5 @@
 import { getMenus, getPageIcons, getSiteConfig, getTheme } from "@/lib/settings";
+import { plusJakarta } from "@/theme/next-fonts";
 import { siteIcons } from "./icons";
 import { MobileBottomNav } from "./MobileBottomNav";
 import { SiteFooter } from "./SiteFooter";
@@ -12,7 +13,7 @@ export async function SiteChrome({ children, extraIcons = [] }: { children: Reac
   return (
     <>
       <ThemeStyle theme={theme} icons={[...new Set([...siteIcons(site), ...pageIcons, ...extraIcons])]} />
-      <div lang={site.lang} className="site flex min-h-screen flex-col pb-16 lg:pb-0">
+      <div lang={site.lang} className={`${plusJakarta.variable} site flex min-h-screen flex-col pb-16 lg:pb-0`}>
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-card focus:px-3 focus:py-2">
           Skip to content
         </a>
