@@ -58,6 +58,7 @@ export async function installPackageAction(_prev: ToolState, formData: FormData)
     return failure(error, "The package could not be installed.");
   }
   revalidatePath("/", "layout");
+  revalidatePath("/sitemap.xml");
   return { ok: "Installed. The site now shows the package's content and design." };
 }
 

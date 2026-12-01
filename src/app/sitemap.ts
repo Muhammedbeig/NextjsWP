@@ -6,8 +6,8 @@ import { siteUrl } from "@/lib/url";
 import { publicPostWhere } from "@/posts/status";
 import { parseSeo } from "@/posts/schema";
 
-// /sitemap.xml: every public URL. Admin saves clear the cache; otherwise refreshed hourly.
-export const revalidate = 3600;
+// /sitemap.xml: every public URL, rendered on demand so live SITE_URL and newly installed/published pages always appear immediately.
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();

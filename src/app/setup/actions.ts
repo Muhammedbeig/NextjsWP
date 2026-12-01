@@ -96,5 +96,6 @@ export async function completeSetup(_prev: SetupState, formData: FormData): Prom
   }
   await clearSetupState();
   revalidatePath("/", "layout");
+  revalidatePath("/sitemap.xml");
   redirect(pkgName ? `/admin/site${notice}` : "/admin");
 }
