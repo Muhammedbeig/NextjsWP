@@ -1,4 +1,5 @@
 import { CONTAINER } from "@/blocks/Section";
+import { LoadingScrollReset } from "@/site-parts/ScrollReset";
 
 const CARDS = Array.from({ length: 6 });
 const TABLE_ROWS = Array.from({ length: 5 });
@@ -6,6 +7,7 @@ const TABLE_ROWS = Array.from({ length: 5 });
 export default function SiteLoading() {
   return (
     <main aria-busy="true" aria-label="Loading page">
+      <LoadingScrollReset />
       {/* Hero skeleton matching Hero.tsx */}
       <section className="relative w-full overflow-hidden bg-gradient-to-b from-surface-low via-page to-page">
         <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-primary-fixed/30 blur-3xl" />

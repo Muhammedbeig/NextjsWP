@@ -21,6 +21,7 @@ export function SiteFooter({ footer, siteTitle, menus, colors, year = new Date()
 
   return (
     <footer
+      className="[overflow-anchor:none]"
       style={{
         background: colorCss(footer.background, colors, "footer"),
         color: colorCss(footer.color, colors, "footerText"),
