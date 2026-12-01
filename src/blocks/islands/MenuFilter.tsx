@@ -153,10 +153,10 @@ export function MenuFilter({ placeholder, chips, allLabel }: { placeholder: stri
   };
 
   return (
-    <div ref={onMount} className="relative mb-6 rounded-2xl bg-surface-lowest p-4 shadow-lg">
-      <div className="relative mb-3 flex flex-wrap items-center gap-2 sm:flex-nowrap">
-        <div className="relative flex-1 min-w-0">
-          <span aria-hidden className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-[22px] text-outline">
+    <div ref={onMount} className="relative z-20 mb-6 rounded-2xl bg-surface-lowest p-4 shadow-lg">
+      <div className="relative z-30 mb-3 flex flex-wrap items-center gap-2 sm:flex-nowrap">
+        <div className="flex min-w-0 flex-1 items-center rounded-xl bg-surface-low transition focus-within:bg-surface-lowest focus-within:ring-2 focus-within:ring-primary">
+          <span aria-hidden className="material-symbols-outlined ml-3.5 shrink-0 text-[22px] text-outline">
             search
           </span>
           <label htmlFor="menu-filter" className="sr-only">
@@ -172,47 +172,12 @@ export function MenuFilter({ placeholder, chips, allLabel }: { placeholder: stri
               apply({ ...state, query: e.target.value });
             }}
             placeholder={placeholder}
-            className="w-full rounded-xl bg-surface-low py-3.5 pl-12 pr-4 text-sm text-fg outline-none placeholder:text-outline focus:bg-surface-lowest focus:ring-2 focus:ring-primary sm:pr-32"
+            className="min-w-0 flex-1 bg-transparent py-3.5 pl-2.5 pr-3 text-sm text-fg outline-none placeholder:text-outline"
           />
           {countLabel && (
-            <span aria-hidden className="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-surface-mid px-2.5 py-1 text-xs font-bold text-secondary sm:inline-block">
+            <span aria-hidden className="mr-2.5 hidden shrink-0 whitespace-nowrap rounded-full bg-surface-mid px-2.5 py-1 text-xs font-bold text-secondary sm:inline-block">
               {countLabel}
             </span>
-          )}
-
-          {openDropdown && state.query.trim().length >= 2 && hits.length > 0 && (
-            <div className="absolute inset-x-0 top-full z-30 mt-1.5 overflow-hidden rounded-xl border border-line bg-surface-lowest shadow-xl">
-              <div className="flex items-center justify-between border-b border-surface-mid bg-surface-low px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-secondary">
-                <span>Quick jump ({count?.shown ?? hits.length} matching)</span>
-                <button type="button" onClick={() => setOpenDropdown(false)} className="text-primary hover:underline">
-                  Show all below
-                </button>
-              </div>
-              <ul className="divide-y divide-surface-mid">
-                {hits.map((h) => (
-                  <li key={h.name}>
-                    <button
-                      type="button"
-                      onClick={() => jumpToCard(h)}
-                      className="flex w-full items-center gap-3 px-3.5 py-2.5 text-left transition hover:bg-surface-low"
-                    >
-                      {h.img && (
-                        // eslint-disable-next-line @next/next/no-img-element -- quick-jump thumbnail
-                        <img src={h.img} alt="" className="h-10 w-10 shrink-0 rounded-lg bg-surface-low object-contain" />
-                      )}
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-semibold text-fg">{h.name}</span>
-                        <span className="block text-xs text-muted">{h.group?.replace(/-/g, " ") ?? "Menu item"}</span>
-                      </span>
-                      <span className="flex shrink-0 items-center gap-2 text-xs font-semibold">
-                        {h.calories !== undefined && <span className="rounded-full bg-surface-mid px-2 py-0.5 text-secondary">{h.calories} Cal</span>}
-                        {h.price && <span className="tabular text-primary">{h.price}</span>}
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
           )}
         </div>
 
@@ -241,6 +206,41 @@ export function MenuFilter({ placeholder, chips, allLabel }: { placeholder: stri
           >
             Reset
           </button>
+        )}
+
+        {openDropdown && state.query.trim().length >= 2 && hits.length > 0 && (
+          <div className="absolute inset-x-0 top-full z-40 mt-1.5 overflow-hidden rounded-xl border border-line bg-surface-lowest shadow-xl">
+            <div className="flex items-center justify-between border-b border-surface-mid bg-surface-low px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-secondary">
+              <span>Quick jump ({count?.shown ?? hits.length} matching)</span>
+              <button type="button" onClick={() => setOpenDropdown(false)} className="text-primary hover:underline">
+                Show all below
+              </button>
+            </div>
+            <ul className="max-h-80 divide-y divide-surface-mid overflow-y-auto bg-surface-lowest">
+              {hits.map((h) => (
+                <li key={h.name}>
+                  <button
+                    type="button"
+                    onClick={() => jumpToCard(h)}
+                    className="flex w-full items-center gap-3 px-3.5 py-2.5 text-left transition hover:bg-surface-low"
+                  >
+                    {h.img && (
+                      // eslint-disable-next-line @next/next/no-img-element -- quick-jump thumbnail
+                      <img src={h.img} alt="" className="h-10 w-10 shrink-0 rounded-lg bg-surface-low object-contain" />
+                    )}
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-semibold text-fg">{h.name}</span>
+                      <span className="block text-xs text-muted">{h.group?.replace(/-/g, " ") ?? "Menu item"}</span>
+                    </span>
+                    <span className="flex shrink-0 items-center gap-2 text-xs font-semibold">
+                      {h.calories !== undefined && <span className="rounded-full bg-surface-mid px-2 py-0.5 text-secondary">{h.calories} Cal</span>}
+                      {h.price && <span className="tabular text-primary">{h.price}</span>}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </div>
 

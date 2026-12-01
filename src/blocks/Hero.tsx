@@ -7,10 +7,12 @@ import { CONTAINER } from "./Section";
 
 export function Hero({ block, colors, edit }: { block: BlockOf<"hero">; colors: Record<string, string>; edit?: Edit }) {
   return (
-    <section id={block.anchor} {...editBlock(edit)} className="relative w-full scroll-mt-40 overflow-hidden bg-gradient-to-b from-surface-low via-page to-page">
-      <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-primary-fixed/30 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -left-20 top-1/2 h-80 w-80 rounded-full bg-tertiary-fixed/20 blur-3xl" />
-      <div className={`${CONTAINER} relative z-10 py-10`}>
+    <section id={block.anchor} {...editBlock(edit)} className="relative z-10 w-full scroll-mt-40 bg-gradient-to-b from-surface-low via-page to-page">
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-primary-fixed/30 blur-3xl" />
+        <div className="absolute -left-20 top-1/2 h-80 w-80 rounded-full bg-tertiary-fixed/20 blur-3xl" />
+      </div>
+      <div className={`${CONTAINER} relative py-10`}>
         {block.badge && (
           <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary shadow-sm">
             <span aria-hidden className="inline-block h-2.5 w-2.5 animate-pulse rounded-full bg-primary motion-reduce:animate-none" />
