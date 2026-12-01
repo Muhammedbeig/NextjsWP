@@ -524,7 +524,7 @@ export function buildHomepage(markdown: string, seo: { seo_title?: string; meta_
     },
     header: {
       layout: "logo-left",
-      position: "sticky",
+      position: "static",
       height: 80,
       background: "surface-container-lowest/95",
       glass: true,
