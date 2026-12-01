@@ -25,8 +25,18 @@ const TABS: NavTab[] = [
   },
   {
     label: "Drinks",
-    href: "/starbucks-drinks-menu",
-    match: (p) => p.startsWith("/starbucks-drinks") || p.startsWith("/starbucks-coffee") || p.startsWith("/starbucks-cold-brew") || p.startsWith("/starbucks-tea") || p.startsWith("/starbucks-matcha") || p.startsWith("/starbucks-chai") || p.startsWith("/starbucks-refreshers") || p.startsWith("/starbucks-frappuccino") || p.startsWith("/starbucks-espresso") || p.startsWith("/starbucks-latte"),
+    href: "/drinks-menu",
+    match: (p) =>
+      p.startsWith("/drinks") ||
+      p.startsWith("/coffee") ||
+      p.startsWith("/cold-brew") ||
+      p.startsWith("/tea") ||
+      p.startsWith("/matcha") ||
+      p.startsWith("/chai") ||
+      p.startsWith("/refreshers") ||
+      p.startsWith("/frappuccino") ||
+      p.startsWith("/espresso") ||
+      p.startsWith("/latte"),
     icon: (
       <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
         <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
@@ -37,8 +47,16 @@ const TABS: NavTab[] = [
   },
   {
     label: "Food",
-    href: "/starbucks-food-menu",
-    match: (p) => p.startsWith("/starbucks-food") || p.startsWith("/starbucks-breakfast") || p.startsWith("/starbucks-bakery") || p.startsWith("/starbucks-lunch") || p.startsWith("/starbucks-egg-bites") || p.startsWith("/starbucks-cake-pops") || p.startsWith("/starbucks-snacks") || p.startsWith("/starbucks-protein-boxes"),
+    href: "/food-menu",
+    match: (p) =>
+      p.startsWith("/food") ||
+      p.startsWith("/breakfast") ||
+      p.startsWith("/bakery") ||
+      p.startsWith("/lunch") ||
+      p.startsWith("/egg-bites") ||
+      p.startsWith("/cake-pops") ||
+      p.startsWith("/snacks") ||
+      p.startsWith("/protein-boxes"),
     icon: (
       <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 14a8 8 0 0 1 16 0v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3Z" />
@@ -48,8 +66,13 @@ const TABS: NavTab[] = [
   },
   {
     label: "Sizes",
-    href: "/starbucks-sizes",
-    match: (p) => p.startsWith("/starbucks-sizes") || p.startsWith("/starbucks-customizations") || p.startsWith("/starbucks-nutrition") || p.startsWith("/starbucks-caffeine") || p.startsWith("/starbucks-allergen"),
+    href: "/sizes",
+    match: (p) =>
+      p.startsWith("/sizes") ||
+      p.startsWith("/customizations") ||
+      p.startsWith("/nutrition") ||
+      p.startsWith("/caffeine") ||
+      p.startsWith("/allergen"),
     icon: (
       <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
         <path d="M6 6h12l-1.5 14h-9L6 6Z" />

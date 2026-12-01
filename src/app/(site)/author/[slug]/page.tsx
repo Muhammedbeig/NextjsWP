@@ -94,13 +94,13 @@ export default async function AuthorPage({ params, searchParams }: Props) {
             <Link href="/" className="rounded-full border border-line bg-surface-lowest px-4 py-1.5 text-sm font-medium text-primary hover:bg-surface-low">
               Full US Menu
             </Link>
-            <Link href="/starbucks-drinks-menu" className="rounded-full border border-line bg-surface-lowest px-4 py-1.5 text-sm font-medium text-primary hover:bg-surface-low">
+            <Link href="/drinks-menu" className="rounded-full border border-line bg-surface-lowest px-4 py-1.5 text-sm font-medium text-primary hover:bg-surface-low">
               Drinks Menu
             </Link>
-            <Link href="/starbucks-food-menu" className="rounded-full border border-line bg-surface-lowest px-4 py-1.5 text-sm font-medium text-primary hover:bg-surface-low">
+            <Link href="/food-menu" className="rounded-full border border-line bg-surface-lowest px-4 py-1.5 text-sm font-medium text-primary hover:bg-surface-low">
               Food Menu
             </Link>
-            <Link href="/starbucks-sizes" className="rounded-full border border-line bg-surface-lowest px-4 py-1.5 text-sm font-medium text-primary hover:bg-surface-low">
+            <Link href="/sizes" className="rounded-full border border-line bg-surface-lowest px-4 py-1.5 text-sm font-medium text-primary hover:bg-surface-low">
               Cup Sizes & Prices
             </Link>
           </div>

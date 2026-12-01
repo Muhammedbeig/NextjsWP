@@ -29,8 +29,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function SitePage({ params }: Props) {
-  const page = await getPublishedPage(await slugOf(params));
-  if (!page) notFound();
+  const slug = await slugOf(params);
+  const page = await getPublishedPage(slug);
+  if (!page) {
+    const stripped = slug
+      .split("-")
+      .filter((part) => part !== "starbucks")
+      .join("-");
+    if (stripped && stripped !== slug && (await getPublishedPage(stripped))) {
+      permanentRedirect(`/${stripped}`);
+    }
+    notFound();
+  }
   const site = await getSiteConfig();
   // The homepage's page is canonical at "/"; its own slug is not a second copy.
   if (site.homepage === page.slug) permanentRedirect("/");

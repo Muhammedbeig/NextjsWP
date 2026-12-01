@@ -12,10 +12,10 @@ export default function NotFound() {
         <Link href="/" className="inline-flex h-11 items-center rounded-(--button-radius) bg-accent px-6 text-sm font-semibold text-on-accent hover:opacity-90">
           Back to Full Menu
         </Link>
-        <Link href="/starbucks-drinks-menu" className="inline-flex h-11 items-center rounded-(--button-radius) border border-line bg-card px-5 text-sm font-medium text-fg hover:border-accent">
+        <Link href="/drinks-menu" className="inline-flex h-11 items-center rounded-(--button-radius) border border-line bg-card px-5 text-sm font-medium text-fg hover:border-accent">
           Drinks Menu
         </Link>
-        <Link href="/starbucks-food-menu" className="inline-flex h-11 items-center rounded-(--button-radius) border border-line bg-card px-5 text-sm font-medium text-fg hover:border-accent">
+        <Link href="/food-menu" className="inline-flex h-11 items-center rounded-(--button-radius) border border-line bg-card px-5 text-sm font-medium text-fg hover:border-accent">
           Food Menu
         </Link>
       </div>
